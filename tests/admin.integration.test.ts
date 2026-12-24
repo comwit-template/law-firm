@@ -69,7 +69,7 @@ it("업무분야와 구성원을 더하고, 고치고, 순서를 바꾸고, 지�
   await adminContent.save("practice", null, practice);
   await adminContent.save("practice", null, { ...practice, title: "세금" });
   const [first, second] = (await adminContent.findAll("practice", { search: "" }, all)).items;
-  expect([first.title, second.title]).toEqual(["임대차·부동산", "세금"]);
+  expect([first.title, second.title]).toEqual([practice.title, "세금"]);
   await adminContent.save("person", null, { ...person, practiceIds: [second.id, first.id] });
   await adminContent.move("practice", second.id, -1);
   await adminContent.save("practice", first.id, { ...practice, title: "부동산" });

@@ -32,9 +32,9 @@ function SampleNotice() {
   return (
     <div className="mt-6 space-y-5">
       <p className="text-body leading-relaxed text-pretty text-soft-foreground">
-        지금은 견본이라 관리자가 열리지 않아요. 아래 글을 AI 채팅에 그대로 보내면 데이터베이스와 사진 저장소를 연결하고 관리자를 열어 줘요.
+        지금은 견본이라 관리자가 열리지 않아요. 아래 글의 빈칸을 채워 AI 채팅에 보내면 우리 사무소에 맞게 바꾸고 관리자를 열어 줘요. 모르는 칸은 비워 두세요.
       </p>
-      <p className="bg-secondary p-5 text-body leading-relaxed">{SETUP_PROMPT}</p>
+      <p className="bg-secondary p-5 text-body leading-relaxed whitespace-pre-line">{SETUP_PROMPT}</p>
       <Button
         type="button"
         className="h-12 w-full text-body"
