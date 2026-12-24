@@ -1,39 +1,36 @@
 'use client'
 
-import { LayoutDashboardIcon, UserRoundCogIcon } from '@comwit/ui/icons'
+import { FileTextIcon, FolderIcon, HouseIcon, InboxIcon, UserRoundCogIcon, UsersIcon } from '@comwit/ui/icons'
 
 import { BrandMark } from '@/lib/components/brand-mark'
 import { adminRoutes } from '@/lib/admin-routes'
 import { useAdminUser } from '@/services/admin/state/user'
 import { AdminShell, type AdminNavGroup } from '@/services/admin/_components'
 
-// TODO: Add real menu groups/items; group labels display uppercase in the sidebar.
-//   { label: 'Operations', items: [{ label, href, icon }, ...] }, { label: 'Settings', items: [...] }
 const navGroups: AdminNavGroup[] = [
   {
-    label: '운영',
+    label: '들어온 것',
+    items: [{ label: '상담 신청', href: adminRoutes.dashboard, icon: InboxIcon }],
+  },
+  {
+    label: '사이트',
     items: [
-      {
-        label: '대시보드',
-        href: adminRoutes.dashboard,
-        icon: LayoutDashboardIcon,
-      },
+      { label: '구성원', href: adminRoutes.people, icon: UsersIcon },
+      { label: '업무분야', href: adminRoutes.practices, icon: FolderIcon },
+      { label: '칼럼·소식', href: adminRoutes.columns, icon: FileTextIcon },
+      { label: '사무소 정보', href: adminRoutes.firm, icon: HouseIcon },
     ],
   },
   {
     label: '설정',
-    items: [
-      { label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon },
-    ],
+    items: [{ label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon }],
   },
 ]
 
 const adminBrand = (
-  <span className="flex items-center gap-1.5">
+  <span className="flex items-center gap-2 text-primary">
     <BrandMark size={28} />
-    <span className="text-title-md leading-none font-bold text-foreground">
-      Admin
-    </span>
+    <span className="text-title-md leading-none font-bold text-foreground">사무소 관리</span>
   </span>
 )
 
@@ -60,6 +57,7 @@ export function AdminLayoutContent({
       navGroups={navGroups}
       homeHref={adminRoutes.dashboard}
       onSignOut={handleSignOut}
+      breadcrumbRoot="관리"
     >
       {children}
     </AdminShell>

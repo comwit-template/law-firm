@@ -12,6 +12,45 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample law firm site, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every name, person, address, phone number and article on screen is a
+  sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`, `src/services/app/state`
+  reads `src/lib/sample-firm`, consultation requests stay in the visitor's browser, and the
+  admin shows only how to open it.
+- Until then, change content in `src/lib/sample-firm/` (`firm.ts`, `practices.ts`, `people.ts`,
+  `columns.ts`) and photos in `public/firm/`. The shape and limits of all content live in
+  `src/lib/firm/schema.ts`.
+- Practices, people and columns point to each other by `id`. The sample ids (`lease`,
+  `seo-ideun`) are kept in the database, so links stay the same after connecting.
+- After the first deployment, register the live address as `SITE_URL` with `upsert_envs`
+  and publish once more if share images point to `localhost`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to copy:
+
+  > 지금은 견본으로 열려 있는 법률사무소 홈페이지야. 데이터베이스와 사진 저장소를 연결하고, 견본 업무분야와 구성원, 칼럼, 사무소 정보와 첫 화면을 관리자로 그대로 옮겨 줘. 관리자 계정과 우리 사무소 정보는 나한테 물어보고, 다 되면 실제로 상담 신청을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- "DB 연동해줘", "스토리지 연동해줘", the message above, or a request to edit the site in the
+  admin or receive consultation requests all mean the whole `open-firm` skill: connect both,
+  copy this sample with `pnpm seed:firm`, prepare the admin, switch and publish.
+- **Consultation requests are private.** Only admin APIs behind `requireAdmin()` read them, the
+  list carries a short preview, deletion removes the row, and new fields need a reason and a
+  matching consent text. Keep the resident-number check and the notice that a request does not
+  create an engagement or a confidentiality agreement.
+- **Follow the Korean lawyer advertising rules in every text you write**: no 최고/유일, no
+  comparison with other firms, no promised results, no win rates or case counts, no client
+  reviews, and `전문` only for a specialty registered with the Korean Bar Association, switched on
+  per person in the admin. `src/lib/firm/ad-words.ts` finds such words and a test keeps the
+  sample clean. Say that the owner has to check the current rules; do not give legal advice.
+- Columns explain general procedures. Do not invent statute articles or case numbers.
+- Never add a second mock path.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,12 +63,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-firm` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-firm` is one).
+- Something new on a public screen needs a field in `src/lib/firm/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 <!-- /comwit:resource -->
 
 ---
@@ -64,6 +105,7 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks the sample, the copy to a temporary local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as
@@ -185,54 +227,3 @@ listed, use it to confirm the existing app before uploading.
 A CLI upload does not synchronize local `.env`; env vars stay on the MCP tools
 above. Preserve the project's deployed env and never upload personal login
 credentials or print secret values.
-
-<!-- comwit:payment-setup -->
-## Payment continuation
-
-When asked to add or resume payment (for example, "결제 붙여줘"), inspect the
-existing `src/lib/payment-widget`, checkout flow and server configuration first.
-If absent and `.agents/skills/payment-setup/SKILL.md` exists, use that one-time
-skill only when payment is needed. Do not install it during ordinary setup.
-Never reinstall a working widget or request settings that are already complete.
-
-Keep env-first getters in `src/server/config.ts`. Check presence, key family and
-mode without printing values. Use Toss v2 widget keys (`gck` / `gsk`), matching
-`PAYMENT_MODE`, `TOSS_MID` and `APP_URL`; API individual keys (`ck` / `sk`) are
-not interchangeable. Complete configuration needs no repeated onboarding.
-
-Prefer browser-assisted setup for missing settings. Say:
-"토스페이먼츠 개발자센터에 로그인해 주시면 제가 필요한 키와 상점 아이디를 찾아서 설정할게요."
-Open the official developer center at https://developers.tosspayments.com/ and
-hand over login and authentication to the user. Never request their password or
-one-time authentication code. Confirm the authorized project and merchant before
-accessing keys; ask which one when there are multiple. Never use another project's
-or merchant's credentials. Inspect only the missing widget key-pair values and MID.
-
-If the merchant has not signed up, offer this link in chat:
-[컴윗 제휴 신청](https://onboarding.tosspayments.com/registration/entry/clovair?utm_source=clovair&utm_medium=hosting).
-The user-provided partnership guidance is no annual fee and faster review via
-fast-track. Do not promise an approval date. Existing members should not sign
-up again or receive repeated signup guidance.
-
-Use only a supported secure capture/transfer and project env/secret storage mechanism
-with protected inputs and redacted outputs. Do not put key values in replies,
-tool output, logs, screenshots, shell commands, source or commits. Do not capture
-screenshots of key-bearing pages. If safe transfer or storage is unavailable,
-explain the block and never claim values were saved. Supplying keys or signing in
-does not authorize production changes, deployment, registration or a real payment.
-
-Only when browser access is unavailable, offer chat input for the missing values
-as a fallback, noting briefly that a secret may remain in chat history. Use the
-same safe-storage requirement; never ask for passwords or authentication codes.
-After saving to the authorized target, recheck readiness without showing values.
-On resume, inspect existing settings and continue from missing items only. Complete
-settings need no repeated onboarding. Keep all affiliate/setup guidance out of buyer UI.
-
-Without complete merchant settings, test mode may render the public
-example widget, but no order/reservation, provider approval or paid/fulfilled
-state is allowed. Live mode never inherits test defaults. Guard on the server
-before mutation; browser disabled buttons are not authorization. Preserve the
-persisted order total, ownership, mode, expiry, callbacks, idempotency and refund
-checks. Keep real test payments separate from local mocks and run neither real
-payments nor deployment without authorization.
-<!-- /comwit:payment-setup -->

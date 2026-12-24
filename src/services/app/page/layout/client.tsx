@@ -1,23 +1,15 @@
 'use client'
 
 import { useUser, type User } from '@/services/app/state/user'
+import { AppContent } from './content'
 
-/**
- * AppLayoutClient Component
- *
- * App service client layout:
- * - Hydrate server-resolved basic user data before the first state read.
- * - Render app UI such as the header and navigation.
- *
- * TODO: Add app UI such as header, sidebar, and footer.
- */
+/** 기본 사용자 정보를 먼저 넣고, 화면 틀은 자식에서 그린다. 방문자 로그인을 붙이기 전에는 늘 null 이다. */
 export function AppLayoutClient({ children, initialUser }: {
   children: React.ReactNode
   initialUser: User | null
 }) {
   // Do not subscribe to user state in this adapter; children own subscriptions and UI.
-  // null is a successful confirmed anonymous result; do not skip it with hydrate(null).
   useUser.hydrate({ me: { data: initialUser } })
 
-  return <>{children}</>
+  return <AppContent>{children}</AppContent>
 }

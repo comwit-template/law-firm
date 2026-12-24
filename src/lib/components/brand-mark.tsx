@@ -1,51 +1,10 @@
-'use client'
-
-/** Comwit symbol: two silhouettes and a blue gradient, with no background. */
-
-import { useId } from 'react'
-
-type BrandMarkProps = {
-  size?: number
-  className?: string
-}
-
-export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  const inner = Math.round(size * 0.72)
-  const gid = useId()
-  const frontId = `${gid}-front`
-  const backId = `${gid}-back`
+/** 접은 편지 한 장. 색은 글자색을 따른다. */
+export function BrandMark({ size = 36, className }: { size?: number; className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex items-center justify-center ${className ?? ''}`}
-      style={{
-        width: size,
-        height: size,
-      }}
-    >
-      <svg viewBox="0 0 24 24" width={inner} height={inner} fill="none">
-        <defs>
-          <linearGradient id={frontId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7EA3F5" />
-            <stop offset="100%" stopColor="#4A6DD8" />
-          </linearGradient>
-          <linearGradient id={backId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4C6CC4" />
-            <stop offset="100%" stopColor="#2E4A9C" />
-          </linearGradient>
-        </defs>
-
-        {/* Rear figure (left). */}
-        <circle cx="9" cy="7.5" r="2.8" fill={`url(#${backId})`} />
-        <path d="M4 20 C4 14.5 6 12.5 9 12.5 C12 12.5 14 14.5 14 20 Z" fill={`url(#${backId})`} />
-
-        {/* Front figure (right). */}
-        <circle cx="15" cy="7.5" r="2.8" fill={`url(#${frontId})`} />
-        <path
-          d="M10 20 C10 14.5 12 12.5 15 12.5 C18 12.5 20 14.5 20 20 Z"
-          fill={`url(#${frontId})`}
-        />
-      </svg>
-    </span>
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" className={className}>
+      <path fill="currentColor" d="M5 7.500L20 3V32.500L5 37Z" />
+      <path fill="currentColor" d="M21.800 3.200L35 8.800V37L21.800 32.300Z" opacity=".5" />
+      <path stroke="var(--canvas, #fff)" strokeWidth="1.900" d="M8.500 14.300L16.500 12M8.500 20L16.500 17.700M8.500 25.700L13 24.400" fill="none" />
+    </svg>
   )
 }

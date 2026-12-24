@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { expect, userEvent, within } from 'storybook/test'
+import Consult from '../../../src/services/app/page/consult'
+
+const meta = {
+  id: 'app-consult',
+  title: '사용자/상담 신청',
+  component: Consult,
+  parameters: { nextjs: { navigation: { pathname: '/consult' } } },
+} satisfies Meta<typeof Consult>
+
+export default meta
+type Story = StoryObj<typeof meta>
+export const Default: Story = { name: '기본' }
+export const Problems: Story = {
+  name: '빠진 칸과 주민등록번호',
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(await canvas.findByRole('textbox', { name: /지금 상황/ }), '제 번호는 900101-1234567 입니다.')
+    await userEvent.click(canvas.getByRole('button', { name: '신청 보내기' }))
+    await expect(await canvas.findByText(/주민등록번호처럼 보이는/)).toBeVisible()
+    await expect(canvas.getByText('개인정보 수집·이용에 동의해 주세요.')).toBeVisible()
+  },
+}

@@ -1,15 +1,18 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import { RootLayoutClient } from '../src/lib/layout/client'
+import '@fontsource-variable/hahmlet/wght.css'
 import '../src/app/globals.css'
 import './preview.css'
 import { withPageShell } from './stories/shell'
 import { user } from './mocks/api/app-user'
 import { adminUser } from './mocks/api/admin-user'
+import { resetAdminMocks } from './mocks/reset'
 import { initialUserForPage } from './mocks/session'
 
 const preview: Preview = {
   beforeEach(context) {
     user.getMe.mockReset().mockResolvedValue(null)
+    resetAdminMocks()
     adminUser.getMe.mockReset().mockImplementation(async () =>
       initialUserForPage(context.title, context.parameters.nextjs?.navigation?.pathname),
     )
@@ -19,7 +22,7 @@ const preview: Preview = {
     nextjs: { appDirectory: true },
     options: {
       storySort: {
-        order: ['디자인 시스템', '어드민', ['사용자 관리', '내 계정', '로그인'], '사용자', '*'],
+        order: ['디자인 시스템', '사용자', '어드민', ['상담 신청', '구성원', '업무분야', '칼럼·소식', '사무소 정보', '내 계정', '로그인'], '*'],
       },
     },
   },
