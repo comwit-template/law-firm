@@ -36,6 +36,7 @@ function ConsultDetail({ id, practiceName }: { id: string; practiceName(id: stri
           <SegmentedControl<ConsultStatus>
             aria-label="상태 바꾸기"
             size="md"
+            className="self-start"
             value={item.status}
             disabled={consult.saving}
             onValueChange={(status) => consult.actions.setStatus(item.id, status)}

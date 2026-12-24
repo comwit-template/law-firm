@@ -18,8 +18,8 @@ export default function PracticeDetail() {
 
   return (
     <article>
-      <header className="mx-auto grid max-w-[1680px] md:grid-cols-2">
-        <div className="order-last flex flex-col justify-center px-5 pt-8 pb-4 sm:px-10 md:order-first md:py-16 lg:pl-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] min-[1680px]:lg:pl-10">
+      <header className="grid md:grid-cols-2">
+        <div className="order-last flex flex-col justify-center px-5 pt-8 pb-4 sm:px-10 md:order-first md:py-16 lg:pl-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))]">
           <h1 className="font-serif text-[2.375rem] leading-tight font-medium tracking-[-0.04em] sm:text-[3.5rem]">{practice.title}</h1>
           <p className="mt-4 max-w-md text-title-md leading-relaxed font-normal text-pretty text-soft-foreground">{practice.summary}</p>
           <Button asChild className={cn(bigButton, 'mt-8 self-start')}>

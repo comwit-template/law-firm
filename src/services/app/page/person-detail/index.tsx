@@ -19,7 +19,7 @@ export default function PersonDetail() {
 
   return (
     <article className="pb-20 sm:pb-32">
-      <div className="mx-auto grid max-w-[1680px] lg:grid-cols-2">
+      <div className="grid lg:grid-cols-2">
         <Photo image={person.scene} alt={`${person.name} ${person.role}`} sizes="(min-width: 1024px) 50vw, 100vw" eager className="aspect-square w-full object-[50%_24%] sm:aspect-[3/2] lg:sticky lg:top-20 lg:aspect-auto lg:h-[calc(100dvh-5rem)] lg:object-[50%_35%]" />
         <div className="px-5 pt-9 sm:px-10 lg:max-w-[42rem] lg:py-20 lg:pl-16 xl:pl-20">
           <h1 className="font-serif text-[2.5rem] leading-tight font-medium tracking-[-0.03em] sm:text-[3.5rem]">
