@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { ArrowRightIcon } from '@comwit/ui/icons'
+import { COLUMN_NOTE, dayLabel, readingMinutes } from '@/lib/firm'
 import { MarkdownViewer } from '@/lib/components/ui/markdown-viewer'
 import { focusRing } from '@/lib/interaction'
-import { sampleSite } from '@/lib/site-mode'
 import { keepPreviousKey } from '@/lib/state'
 import { cn } from '@/lib/utils'
 import { Missing, Photo, container, textLink } from '@/services/app/_components'
@@ -20,7 +20,7 @@ export default function ColumnDetail() {
   const { practices, people } = firm.directory.data
   const author = people.find((person) => person.id === column.authorId)
   const practice = practices.find((item) => item.id === column.practiceId)
-  const advice = column.category === '법률 칼럼'
+  const note = column.note || (column.category === '법률 칼럼' ? COLUMN_NOTE : '')
 
   return (
     <article className={cn(container, 'pt-9 pb-20 sm:pt-20 sm:pb-32')}>
@@ -29,6 +29,8 @@ export default function ColumnDetail() {
           {column.category}
           <span className="mx-2.5 text-border-strong" aria-hidden="true">|</span>
           {column.dateLabel}
+          <span className="mx-2.5 text-border-strong" aria-hidden="true">|</span>
+          읽는 데 {readingMinutes(column.body)}분
         </p>
         <h1 className="mt-4 font-serif text-[2rem] leading-[1.35] font-medium tracking-[-0.04em] text-balance sm:text-[3rem]">{column.title}</h1>
         {author ? (
@@ -44,10 +46,11 @@ export default function ColumnDetail() {
           value={column.body}
           className="text-[1.0625rem] leading-[1.9] text-foreground sm:text-[1.1875rem] [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-[1.5rem] [&_h2]:font-medium [&_h2]:tracking-[-0.03em] sm:[&_h2]:text-[1.75rem] [&_li]:my-1.5 [&_p]:my-4"
         />
-        {advice ? (
-          <p className="mt-12 border-t border-border pt-5 text-label leading-relaxed text-soft-foreground">
-            {sampleSite ? '견본으로 쓴 글이에요. ' : ''}일반적인 절차를 소개한 글이며 법률 자문이 아니에요. 사정에 따라 답이 달라질 수 있어요.
-          </p>
+        {note || column.reviewedOn ? (
+          <div className="mt-12 space-y-1 border-t border-border pt-5 text-label leading-relaxed text-soft-foreground">
+            {column.reviewedOn ? <p>{dayLabel(column.reviewedOn)}에 다시 읽고 고쳤어요.</p> : null}
+            {note ? <p>{note}</p> : null}
+          </div>
         ) : null}
         {practice ? (
           <Link href={`/practice/${practice.id}`} className={cn('group mt-10 flex items-center gap-6 bg-card p-5 shadow-card sm:p-6', focusRing)}>

@@ -54,6 +54,10 @@ export const columns = sqliteTable(
     image: text("image"),
     postedOn: text("posted_on").notNull(),
     pinned: integer("pinned", { mode: "boolean" }).notNull().default(false),
+    /** 법이 바뀌어 다시 읽고 고친 날 */
+    reviewedOn: text("reviewed_on"),
+    /** 글 끝에 붙는 안내 한 줄. 비우면 기본 문장을 쓴다. */
+    note: text("note").notNull().default(""),
     ...timestamps(),
     deletedAt: deletedAt(),
   },

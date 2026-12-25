@@ -6,6 +6,7 @@
 - 먼저 `room`과 `wall`을 만들고, 나머지에는 이 두 장을 참고로 붙였습니다. 새 구성원을 더할 때도 두 장을 붙이고 아래의 방 설명을 그대로 넣으면 같은 방, 같은 빛으로 보입니다. `wall`은 화면에 쓰지 않아 저장소에 없으니 `room`을 붙이세요.
 - 구성원마다 두 장입니다. `이름-table`은 첫 화면과 상세의 상담 자리, `이름`은 목록의 얼굴입니다. 실제 구성원의 사진을 AI로 바꾸지 말고, 같은 벽과 옆빛으로 새로 찍어 주세요.
 - 만든 뒤에는 열어서 얼굴, 손가락, 글자가 없는지 확인합니다.
+- `office-papers`, `office-evening`에는 지금 `hands`, `street`와 같은 사진이 들어 있습니다.
 - `map`(약도), `public/og.png`, 아이콘은 코드로 그렸습니다.
 
 ## 회의실과 건물
@@ -21,6 +22,10 @@ Only the empty plaster wall of the room with one soft diagonal patch of low wind
 ### talk
 
 Two people in conversation seen from behind the visitor's shoulder: a visitor in a beige coat (only the back of the shoulder and hair, out of focus) and across the table a Korean woman lawyer of about 43 with shoulder-length brown hair and navy cardigan listening and writing one line on a notepad. Landscape 3:2 (1536x1024). THE ROOM (identical in every picture): a calm meeting room on the second floor of an old low-rise brick building in Seoul. Off-white plaster walls with a faint hand-trowelled texture, a long dark walnut table with a matte worn surface, simple chairs with deep navy wool seats, one tall slim black steel-framed window on the left, wide oak floorboards. Low late-afternoon winter sun comes in from the left and lays long slanted patches of window light on the wall and table. A fictional ordinary Korean person, natural everyday face (not a model, not a celebrity), minimal make-up, correct hands with five fingers. Photorealistic editorial photograph, natural low winter sunlight only, clean neutral whites (not cream, not yellow, not sepia), deep blue-black shadows, quiet and warm mood, true-to-life skin with visible texture, 50-85mm lens, fine film grain. Not a glossy corporate stock photo: no crossed arms, no gavel, no scales of justice, no skyscrapers, no wall of law books, no flags. No readable text, no letters, no logos, no signage, no watermark. Any paper is blank or has only illegible soft pen strokes.
+
+### office-door
+
+The entrance of the office on the second floor: an old wooden door with a clear glass pane standing open, a narrow landing with a coat stand and a small bench, low sun falling on the floorboards, the meeting room visible beyond. Landscape 3:2 (1536x1024). THE ROOM (identical in every picture): a calm meeting room on the second floor of an old low-rise brick building in Seoul. Off-white plaster walls with a faint hand-trowelled texture, a long dark walnut table with a matte worn surface, simple chairs with deep navy wool seats, one tall slim black steel-framed window on the left, wide oak floorboards. Low late-afternoon winter sun comes in from the left and lays long slanted patches of window light on the wall and table. Photorealistic editorial photograph, natural low winter sunlight only, clean neutral whites (not cream, not yellow, not sepia), deep blue-black shadows, quiet and warm mood, true-to-life skin with visible texture, 50-85mm lens, fine film grain. Not a glossy corporate stock photo: no crossed arms, no gavel, no scales of justice, no skyscrapers, no wall of law books, no flags. No readable text, no letters, no logos, no signage, no watermark. Any paper is blank or has only illegible soft pen strokes.
 
 ### street
 

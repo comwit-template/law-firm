@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Column, Person } from '@/lib/firm'
+import { readingMinutes, type Column, type Person } from '@/lib/firm'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Found } from './found'
@@ -18,13 +18,13 @@ export function ColumnRow({ column, author, word = '' }: { column: Column; autho
             <Found text={column.summary} word={word} />
           </span>
         </span>
-        <span className="flex items-center gap-3 text-label text-muted-foreground md:w-52 md:justify-end">
+        <span className="flex items-center gap-3 text-label text-muted-foreground md:w-64 md:justify-end">
           {author ? (
             <>
               <Photo image={author.portrait} alt="" sizes="40px" className="size-10 rounded-full object-[50%_24%] md:order-last" />
               <span className="md:text-right">
                 <span className="block font-semibold text-foreground">{author.name} {author.role}</span>
-                {column.dateLabel}
+                {column.dateLabel} · {readingMinutes(column.body)}분
               </span>
             </>
           ) : (

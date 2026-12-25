@@ -24,8 +24,8 @@ export const presentDirectory = (rows: EntryRow[]): Directory => ({
   people: rows.filter((row) => row.kind === 'person').map(presentPerson),
 })
 
-export const presentColumn = ({ id, title, category, summary, body, practiceId, authorId, postedOn, pinned, image }: ColumnRow): Column => ({
-  id, title, summary, body, practiceId, authorId, postedOn, pinned,
+export const presentColumn = ({ id, title, category, summary, body, practiceId, authorId, postedOn, pinned, reviewedOn, note, image }: ColumnRow): Column => ({
+  id, title, summary, body, practiceId, authorId, postedOn, pinned, reviewedOn, note,
   category: category as Column['category'],
   image: image ? (JSON.parse(image) as Column['image']) : null,
   dateLabel: dayLabel(postedOn),

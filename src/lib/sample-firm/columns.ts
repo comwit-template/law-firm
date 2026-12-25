@@ -6,6 +6,8 @@ const column = (id: string, value: Pick<Item, "postedOn" | "title" | "summary" |
   category: "법률 칼럼",
   image: null,
   pinned: false,
+  reviewedOn: null,
+  note: "",
   ...value,
   id,
   body: value.body.trim(),
@@ -141,6 +143,7 @@ export const columns: Item[] = [
   }),
   column("inherit-or-not", {
     postedOn: "2026-11-18",
+    reviewedOn: "2026-12-14",
     title: "상속을 받을지 정하기 전에",
     summary: "재산보다 빚이 많을지 모른다면 먼저 확인할 것들.",
     practiceId: "inheritance",
@@ -283,6 +286,7 @@ export const columns: Item[] = [
   }),
   column("reading-register", {
     postedOn: "2026-10-07",
+    reviewedOn: "2026-12-10",
     title: "전세 계약 전에 등기부에서 볼 세 곳",
     summary: "표제부, 갑구, 을구. 낯선 이름이지만 볼 것은 정해져 있습니다.",
     practiceId: "lease",

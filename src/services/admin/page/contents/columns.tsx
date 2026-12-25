@@ -1,6 +1,6 @@
 'use client'
 
-import { COLUMN_CATEGORIES, columnSchema, type ColumnInput } from '@/lib/firm'
+import { COLUMN_CATEGORIES, COLUMN_NOTE, columnSchema, type ColumnInput } from '@/lib/firm'
 import { Checkbox } from '@/lib/components/ui/checkbox'
 import { Input } from '@/lib/components/ui/input'
 import { Label } from '@/lib/components/ui/label'
@@ -50,6 +50,10 @@ function ColumnForm({ value, set, errors }: FormProps<'column'>) {
         <ToolbarEditor defaultValue={value.body} onChange={(body) => set({ body })} toolbar={['bold', 'heading2', 'bulletList', 'orderedList', 'link']} aria-labelledby="column-body" className="bg-card" />
         {errors.body ? <p role="alert" className="text-caption text-destructive-strong">{errors.body}</p> : null}
       </div>
+      <TextField label="다시 읽고 고친 날" error={errors.reviewedOn} helperText="법이 바뀌어 글을 고쳤을 때 적어요. 글 끝에 보여요.">
+        <Input type="date" value={value.reviewedOn ?? ''} onChange={(event) => set({ reviewedOn: event.target.value || null })} className="h-11 bg-card" />
+      </TextField>
+      <TextInput label="글 끝의 안내" error={errors.note} value={value.note} placeholder={value.category === '법률 칼럼' ? COLUMN_NOTE : ''} helperText="비워 두면 법률 칼럼에는 기본 안내가 붙어요." onChange={(note) => set({ note })} />
       <ImageField label="사진" image={value.image} onChange={(image) => set({ image })} removable />
       <Label className="flex min-h-11 items-center gap-3 text-label font-medium">
         <Checkbox checked={value.pinned} onCheckedChange={(pinned) => set({ pinned })} />
@@ -59,7 +63,7 @@ function ColumnForm({ value, set, errors }: FormProps<'column'>) {
   )
 }
 
-const blank = (): ColumnInput => ({ title: '', category: COLUMN_CATEGORIES[0], summary: '', body: '', practiceId: null, authorId: null, image: null, postedOn: today(), pinned: false })
+const blank = (): ColumnInput => ({ title: '', category: COLUMN_CATEGORIES[0], summary: '', body: '', practiceId: null, authorId: null, image: null, postedOn: today(), pinned: false, reviewedOn: null, note: '' })
 
 export default function AdminColumns() {
   return (

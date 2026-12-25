@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { practicesOf } from '@/lib/firm'
 import { Button } from '@/lib/components/ui/button'
-import { sampleSite } from '@/lib/site-mode'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Missing, Photo, RelatedColumns, bigButton, useDetailId } from '@/services/app/_components'
@@ -44,11 +43,27 @@ export default function PersonDetail() {
 
           {person.career.length ? (
             <>
-              <h2 className="mt-12 text-title-md">약력{sampleSite ? <span className="ml-2 text-label font-normal text-muted-foreground">견본</span> : null}</h2>
+              <h2 className="mt-12 text-title-md">약력</h2>
               <ul className="mt-3 space-y-1.5 text-body text-soft-foreground">
                 {person.career.map((item, index) => <li key={index}>{item}</li>)}
               </ul>
             </>
+          ) : null}
+          {person.days.length || person.email ? (
+            <dl className="mt-10 border-t border-border text-body">
+              {person.days.length ? (
+                <div className="flex gap-6 border-b border-border py-4">
+                  <dt className="w-24 shrink-0 text-soft-foreground">상담하는 날</dt>
+                  <dd>{person.days.join(' · ')}</dd>
+                </div>
+              ) : null}
+              {person.email ? (
+                <div className="flex gap-6 border-b border-border py-4">
+                  <dt className="w-24 shrink-0 text-soft-foreground">이메일</dt>
+                  <dd><a href={`mailto:${person.email}`} className="break-all underline-offset-4 hover:underline">{person.email}</a></dd>
+                </div>
+              ) : null}
+            </dl>
           ) : null}
           <Button asChild className={cn(bigButton, 'mt-10')}>
             <Link href={`/consult${mine[0] ? `?practice=${mine[0].id}` : ''}`}>상담 신청</Link>

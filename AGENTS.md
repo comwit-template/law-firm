@@ -20,6 +20,9 @@ You help non-developer users build a Comwit project through voice/chat.
 - `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`, `src/services/app/state`
   reads `src/lib/sample-firm`, consultation requests stay in the visitor's browser, and the
   admin shows only how to open it.
+- **The office name lives in one file, `src/lib/brand.json`.** The sample, header, footer, tab
+  titles and share image source read it; a test fails if the name is written anywhere else under
+  `src`. Two pictures carry it too: `public/firm/map.webp` and `public/og.png`.
 - Until then, change content in `src/lib/sample-firm/` (`firm.ts`, `practices.ts`, `people.ts`,
   `columns.ts`) and photos in `public/firm/`. The shape and limits of all content live in
   `src/lib/firm/schema.ts`.
@@ -55,12 +58,24 @@ You help non-developer users build a Comwit project through voice/chat.
   list carries a short preview, deletion removes the row, and new fields need a reason and a
   matching consent text. Keep the resident-number check and the notice that a request does not
   create an engagement or a confidentiality agreement.
-- **Follow the Korean lawyer advertising rules in every text you write**: no 최고/유일, no
-  comparison with other firms, no promised results, no win rates or case counts, no client
-  reviews, and `전문` only for a specialty registered with the Korean Bar Association, switched on
-  per person in the admin. `src/lib/firm/ad-words.ts` finds such words and a test keeps the
-  sample clean. Say that the owner has to check the current rules; do not give legal advice.
-- Columns explain general procedures. Do not invent statute articles or case numbers.
+- **Follow the Korean lawyer advertising rules in every text you write.** Read against the Korean
+  Bar Association's 「변호사 광고에 관한 규정」 (amended 2026-11-09, promulgated 2026-11-17; some
+  articles apply from three months later) and 「변호사 광고에 관한 규칙」:
+  - No 최고/유일 or similar words (Art. 9), no comparison with other lawyers (Art. 4-3), no
+    predicted or promised results, win rates or release rates (Art. 4-12, Rule Art. 4), no
+    invented case counts, clients or matters (Art. 4-1, 4-7), no 전관/출신 (Art. 7).
+  - Fees: explain what each fee is. Never advertise 무료, 염가, 최저, 할인, 환불, 후불 or price
+    comparison (Art. 4-10, 4-11, 5-4, 10). No success fee for criminal cases.
+  - 전문/전담/특화 never describe the firm (Art. 9-1). For a person, `전문` with the Association's
+    name needs a registered specialty; it is switched on per person in the admin. `주로 맡는` is fine.
+  - The responsible lawyer's name (`contact.adLawyer`) must appear on every page; the footer does
+    it (Art. 3-2). Do not list staff who are not reported to the local bar (Art. 4-14).
+  - No client reviews, awards or founding stories on the sample, and no section for them.
+  `src/lib/firm/ad-words.ts` finds such words and a test keeps the sample and screens clean. Say
+  that the owner has to check the current rules; do not give legal advice.
+- `법무법인` is only for a licensed firm. For a sole practice change it to `법률사무소`.
+- Columns explain general procedures and end with a note saying so. Do not invent statute
+  articles or case numbers.
 - Never add a second mock path.
 
 ---

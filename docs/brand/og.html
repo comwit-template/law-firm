@@ -1,5 +1,9 @@
 <!doctype html>
-<!-- 공유 이미지의 원본. 이름, 글씨, 사진, 색을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<!--
+  공유 이미지의 원본. 이름은 src/lib/brand.json 에서 읽는다.
+  저장소 폴더에서 `python3 -m http.server 4180` 을 띄우고 http://localhost:4180/docs/brand/og.html 을
+  1200×630 화면으로 열어 찍은 뒤 public/og.png 에 저장한다. 파일을 바로 열면 이름을 읽지 못한다.
+-->
 <meta charset="utf-8" />
 <link rel="stylesheet" href="../../node_modules/@fontsource-variable/hahmlet/wght.css" />
 <style>
@@ -52,6 +56,10 @@
     <path d="M21.800 3.200 35 8.800V37l-13.200-4.700Z" opacity=".5" />
     <path d="M8.500 14.300 16.500 12M8.500 20l8-2.300M8.500 25.700l4.500-1.300" fill="none" stroke="#f8f8f6" stroke-width="1.900" />
   </svg>
-  법무법인 글월
+  <span></span>
 </p>
 <h1>무슨 일로<br />오셨나요?</h1>
+<script type="module">
+  const brand = await (await fetch("../../src/lib/brand.json")).json();
+  document.querySelector("span").textContent = brand.name;
+</script>

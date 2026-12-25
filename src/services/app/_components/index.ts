@@ -1,5 +1,5 @@
 export * from './styles'
-export { Photo } from './photo'
+export { Photo, sceneAt } from './photo'
 export { Found } from './found'
 export { PageTitle } from './page-title'
 export { PageBones, RowBones } from './bones'

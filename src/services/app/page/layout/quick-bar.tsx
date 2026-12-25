@@ -13,14 +13,14 @@ const items = [
   { href: '/search', label: '검색', icon: SearchIcon },
 ]
 
-/** 휴대폰에서 늘 아래에 있는 다섯 가지. 글을 쓰는 화면에서는 키보드와 겹치지 않게 숨긴다. */
+/** 휴대폰과 세로 태블릿에서 늘 아래에 있는 다섯 가지. 글을 쓰는 화면에서는 키보드와 겹치지 않게 숨긴다. */
 export function QuickBar() {
   const pathname = usePathname()
   if (pathname === '/consult') return null
   return (
     <>
-      <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-secondary md:hidden" />
-      <nav aria-label="바로가기" className="fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
+      <div aria-hidden="true" className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-secondary lg:hidden" />
+      <nav aria-label="바로가기" className="fixed inset-x-0 bottom-0 z-sticky border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
         <ul className="grid grid-cols-5">
           {items.map(({ href, label, icon: Icon }) => {
             const current = pathname === href || pathname.startsWith(`${href}/`)

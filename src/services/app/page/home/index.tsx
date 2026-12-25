@@ -2,6 +2,7 @@
 
 import { useFirm } from '@/services/app/state/firm'
 import { ColumnSection } from './column-section'
+import { FeeSection } from './fee-section'
 import { HeroSection } from './hero-section'
 import { PeopleSection } from './people-section'
 import { PracticeSection } from './practice-section'
@@ -23,6 +24,7 @@ export default function Home() {
       <PracticeSection practices={directory.practices} />
       <PeopleSection directory={directory} />
       <VisitSection visit={info.visit} />
+      <FeeSection fees={info.fees} />
       <ColumnSection columns={firm.columns.data.items} people={directory.people} />
       <WaySection firm={info} />
     </>

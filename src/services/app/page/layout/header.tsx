@@ -24,27 +24,27 @@ export function Header({ firm }: { firm: Firm }) {
         </Link>
 
         <nav aria-label="주요 메뉴" className="hidden lg:block">
-          <ul className="flex items-center gap-2">
+          <ul className="flex items-center xl:gap-1">
             {menu.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} className={cn('flex h-11 items-center px-3.5 text-body font-medium whitespace-nowrap', focusRing)}>
+                <Link href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined} className={cn('flex h-11 items-center px-2.5 text-body font-medium whitespace-nowrap xl:px-3.5', focusRing)}>
                   <span className="ink-line">{item.label}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <Button asChild variant="ghost" size="icon" className="hidden size-11 md:inline-flex lg:ml-2">
+        <Button asChild variant="ghost" size="icon" className="hidden size-11 lg:ml-1 lg:inline-flex">
           <Link href="/search" aria-label="전체 검색">
             <SearchIcon className="size-5" />
           </Link>
         </Button>
-        <Button asChild variant="ghost" size="icon" className="-mr-2 size-11 md:hidden">
+        <Button asChild variant="ghost" size="icon" className="-mr-2 size-11 lg:hidden">
           <a href={`tel:${firm.contact.phone}`} aria-label={`전화하기 ${firm.contact.phone}`}>
             <PhoneIcon className="size-5" />
           </a>
         </Button>
-        <Button asChild className="ml-3 hidden h-11 px-5 text-body md:inline-flex">
+        <Button asChild className="ml-3 hidden h-11 px-5 text-body lg:inline-flex">
           <Link href="/consult">상담 신청</Link>
         </Button>
       </div>

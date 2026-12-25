@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.ts"],
     environment: "node",
+    setupFiles: ["tests/no-network.ts"],
     env: { NEXT_PUBLIC_SITE_MODE: "live" },
     testTimeout: 15000,
     fileParallelism: false,

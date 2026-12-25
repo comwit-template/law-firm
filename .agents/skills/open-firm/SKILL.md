@@ -32,18 +32,20 @@ Run only the missing steps. Never print environment values.
 
 1. **Check what was given.** Read the message, any attached files and
    `src/lib/sample-firm/`. Note what is filled in, what is blank and what
-   still says 법무법인 글월 or a placeholder. If the site is already live, change it in the admin
+   still says the sample name (`src/lib/brand.json`) or a placeholder. If the site is already live, change it in the admin
    instead of the sample files and skip to what is missing.
-2. **Ask for the blanks once.** One message with everything you still need: the blank
-   lines, registration number, the lawyer responsible for advertising, each person's
+2. **Ask for the blanks once.** One message with everything you still need. Start with whether
+   the office is a licensed 법무법인 or a 법률사무소: only a licensed firm may use 법무법인, so
+   write the name accordingly. Then the blank lines, the consultation and case fees they want to
+   show, registration number, the lawyer responsible for advertising, each person's
    role, career and first words, directions, a logo and photos if
    they have any, and the admin email and password (step 9). Do not ask again for what was
    given. If the owner says to decide or leaves something open, keep the sample there and
    list it at the end. Keep working on what is already known.
 3. **Fit the site to the office.** Change every place in the table below, then open
-   the home, one practice area, `/people`, one person, one column, `/consult` and
-   `/location` at 1440px and 390px.
-   `grep -rn "법무법인 글월" src public docs/brand` must find nothing.
+   the home, one practice area, `/people`, one person, `/fees`, `/about`, one column, `/consult`
+   and `/location` at 1440px and 390px.
+   Search `src`, `docs/brand` and this skill for the sample name you replaced; nothing should be left.
 4. **Say what will happen.** A database and a public file storage will be created, the
    site copied in, and switched to the real one at the end. The setup message or a request
    to connect is the approval for the remaining steps, migration included: go on without
@@ -81,19 +83,23 @@ leave out what is unknown and list it at the end.
 
 | What | Where |
 | --- | --- |
-| Name, first question, visit steps with how consultations and fees work, address, directions, opening hours, contact, registration number, lawyer responsible for advertising, scam notice | `src/lib/sample-firm/firm.ts`. Header and footer follow it. |
-| Name, tab title and search description | `src/lib/seo/site-config.ts` (also the app name), `description` in `src/app/(app)/people/page.tsx`, `columns/page.tsx` and `consult/page.tsx` |
+| Name | `src/lib/brand.json`. Header, footer, tab titles and the app name follow it. |
+| First question, visit steps, address, directions, opening hours, contact, registration number, lawyer responsible for advertising, scam notice | `src/lib/sample-firm/firm.ts` |
+| The `상담 방법과 비용:` line of the message | `fees` in `firm.ts`: what each fee is, an `amount` only when the owner gave one, how it is decided, common questions. Keep "no success fee in criminal cases". Never write 무료, 할인, 환불 or 최저 |
+| How the office works and its photos | `about` in `firm.ts`. No founding year, awards or case counts |
+| Search description | `src/lib/seo/site-config.ts`, `description` in `src/app/(app)/people/page.tsx`, `columns/page.tsx` and `consult/page.tsx` |
 | Practice areas, the situations on the first screen, steps, what to bring | `src/lib/sample-firm/practices.ts`. `onHome` puts the first situation on the first screen. |
-| People | `src/lib/sample-firm/people.ts`. Replace the sample people; do not mix them with real ones. `practiceIds` must match the ids above, and every area needs at least one person. |
+| People | `src/lib/sample-firm/people.ts`. Replace the sample people; do not mix them with real ones. `practiceIds` must match the ids above, and every area needs at least one person. Set `sceneY` so the eyes sit at the same height on the first screen. |
 | Columns and news | `src/lib/sample-firm/columns.ts`. Keep only what a lawyer in the office has read, or empty the list. Authors and areas must match the ids above. |
 | Words for a person or office | `grep -rn "변호사\|사무소\|상담" src/services/app src/app` for an office that is not a law firm (세무사, 노무사, 법무사) |
 | Consent text and how long requests are kept | `src/services/app/page/consult/index.tsx` |
 | Colors | The `:root` block in `src/app/globals.css` (the ink line repeats the brand color as `%23…` in an SVG), the background in `src/app/manifest.ts`. Keep text contrast at 4.5:1 or more. |
 | Heading font | The `@fontsource-variable` package imported in `src/app/layout.tsx` and `.storybook/preview.tsx`, `--display-font` and `--font-serif` |
-| Photos | `public/firm/`: `{person id}.webp` and `{person id}-table.webp` are portraits, each with a 640px copy named `-s`. Use the owner's photos. Without photos of the real people, ask for them before publishing: an AI-made face must not stand for a real lawyer. |
+| Map | `public/firm/map.webp` has the sample name drawn in it. Replace it with a map of the real place. |
+| Photos | `public/firm/`: `office-door`, `office-papers` and `office-evening` are the three office photos. `{person id}.webp` and `{person id}-table.webp` are portraits, each with a 640px copy named `-s`. Use the owner's photos. Without photos of the real people, ask for them before publishing: an AI-made face must not stand for a real lawyer. |
 | Mark beside the name | `src/lib/components/brand-mark.tsx` |
 | Favicon, app icon | `pnpm brand:icons <square picture>` |
-| Share image | Edit `docs/brand/og.html`, open it at 1200×630 and save the screenshot as `public/og.png` |
+| Share image | Serve the repository folder, open `docs/brand/og.html` at 1200×630 and save the screenshot as `public/og.png` |
 
 ## If something fails
 
@@ -110,7 +116,7 @@ leave out what is unknown and list it at the end.
 - What still uses the sample: photos, texts and details the owner did not give.
 - The live site looks like the one just checked. Give the full admin address and say where things are: 상담 신청 for
   what visitors sent, 구성원, 업무분야 (the sentences on the first screen come from here),
-  칼럼·소식, 사무소 정보 for the first question, directions and contact.
+  칼럼·소식, 사무소 정보 for the first question, 수임 안내, 사무소, directions and contact.
 - People, articles and photos that are still samples are made up, and the photos are AI-made.
   Replace or delete them before telling clients the address: showing lawyers who do not exist is misleading.
 - The owner has to check the current lawyer advertising rules, including `전문` and the lawyer

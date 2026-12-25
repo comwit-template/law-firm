@@ -43,7 +43,20 @@
   --color-sun: var(--sun);
 }
 
+/* 낮은 화면. 노트북 창과 갤러리 미리보기(1136×710)에서 첫 화면의 줄을 낮춘다. */
+@custom-variant low (@media (max-height: 779px));
+
 @layer components {
+  /* 상담 자리에 앉은 사진. 자를 높이는 사람마다 다르다(sceneAt). 좁고 낮은 자리에서는 머리가 잘리지 않게 조금 위를 보인다. */
+  .scene {
+    object-position: 50% calc(var(--scene-y, 20%) * 0.75);
+  }
+  @media (min-width: 1024px) {
+    .scene {
+      object-position: 50% var(--scene-y, 20%);
+    }
+  }
+
   /* 펜으로 그은 밑줄. aria-current 나 aria-pressed 가 켜지면 왼쪽부터 그어진다. */
   .ink-line {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M1 5.800C38 3.200 74 2.600 118 3.700S206 6.600 299 2.900' fill='none' stroke='%2324346e' stroke-width='2.200' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")

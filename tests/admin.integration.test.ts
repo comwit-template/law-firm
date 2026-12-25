@@ -9,6 +9,7 @@ const context = vi.hoisted(() => ({
 vi.mock("@/server/db", () => ({ getDb: async () => context.db! }));
 vi.mock("@/server/auth/admin", () => ({ getAdminServerSession: async () => context.session }));
 
+import { homeSituations } from "@/lib/firm";
 import { sampleData } from "@/lib/sample-firm";
 import { adminConsult } from "@/services/admin/api/consult";
 import { adminContent } from "@/services/admin/api/content";
@@ -79,6 +80,30 @@ it("업무분야와 구성원을 더하고, 고치고, 순서를 바꾸고, 지�
   await adminContent.remove("practice", first.id);
   expect((await adminContent.findAll("practice", { search: "" }, all)).total).toBe(1);
   await expect(adminContent.save("practice", first.id, practice)).rejects.toThrow("이미 지워진");
+});
+
+it("맡는 변호사를 바꾸면 첫 화면의 사람도 바뀐다", async () => {
+  await adminContent.save("practice", null, practice);
+  const [area] = (await adminContent.findAll("practice", { search: "" }, all)).items;
+  await adminContent.save("person", null, { ...person, name: "가나다", practiceIds: [area.id] });
+  await adminContent.save("person", null, { ...person, name: "라마바", practiceIds: [ID, area.id] });
+  expect(homeSituations(await firm.findDirectory())[0]).toMatchObject({ text: practice.situations[0].text, person: { name: "가나다" } });
+  const [first, second] = (await adminContent.findAll("person", { search: "" }, all)).items;
+  await adminContent.save("person", first.id, { ...person, name: "가나다", practiceIds: [ID, area.id] });
+  await adminContent.save("person", second.id, { ...person, name: "라마바", practiceIds: [area.id] });
+  expect(homeSituations(await firm.findDirectory())[0].person.name).toBe("라마바");
+});
+
+it("수임 안내와 사무소 화면의 내용을 고친다", async () => {
+  const about = { ...sampleData.firm.about, photos: [{ image, alt: "회의실" }] };
+  const mine = { ...sampleData.firm, welcome: { ...sampleData.firm.welcome, image }, visit: { ...sampleData.firm.visit, image }, location: { ...sampleData.firm.location, map: image, image }, about };
+  const [fee, ...fees] = mine.fees.items;
+  await adminFirm.save({ ...mine, fees: { ...mine.fees, items: [{ ...fee, amount: "한 시간에 얼마" }, ...fees] } });
+  const saved = await firm.find();
+  expect(saved.fees.items[0].amount).toBe("한 시간에 얼마");
+  expect(saved.about.photos).toEqual([{ image, alt: "회의실" }]);
+  await expect(adminFirm.save({ ...mine, about: { ...about, photos: Array(4).fill(about.photos[0]) } })).rejects.toThrow("3장까지");
+  await expect(adminFirm.save({ ...mine, about: { ...about, photos: [{ image: { ...image, url: "https://other.invalid/a.webp" }, alt: "" }] } })).rejects.toThrow("올린 파일만");
 });
 
 it("올리지 않은 사진과 등록 분야가 빈 전문 표시는 받지 않는다", async () => {

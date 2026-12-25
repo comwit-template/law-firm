@@ -107,7 +107,7 @@ export default function Consult() {
                 value={draft.contact}
                 onChange={(event) => set({ contact: event.target.value })}
                 autoComplete={draft.method === '이메일' ? 'email' : 'tel'}
-                placeholder={draft.method === '이메일' ? 'name@example.com' : '010-0000-0000'}
+                placeholder={draft.method === '이메일' ? 'name@example.com' : '연락받으실 번호'}
                 className="h-[3.375rem] max-w-sm bg-card px-4 text-body"
               />
             </TextField>
@@ -133,7 +133,7 @@ export default function Consult() {
 
           <div>
             <p className="mb-5 text-body leading-relaxed text-soft-foreground">신청만으로 사건을 맡기는 계약이나 비밀 유지 계약이 생기지는 않아요.</p>
-            {sampleSite ? <p className="mb-5 bg-primary-surface px-5 py-4 text-body text-primary-ink">견본이라 실제로 접수되지 않아요. 적은 내용은 이 브라우저에만 남아요.</p> : null}
+            {sampleSite ? <p className="mb-5 bg-primary-surface px-5 py-4 text-body text-primary-ink">지금은 신청이 실제로 접수되지 않아요. 적은 내용은 이 브라우저에만 남아요.</p> : null}
             {consult.error ? <p role="alert" className="mb-4 text-body font-medium text-destructive-strong">{consult.error}</p> : null}
             <Button type="submit" disabled={consult.sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
               {consult.sending ? '보내는 중…' : '신청 보내기'}

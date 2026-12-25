@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { firmForMetadata } from "@/lib/firm-metadata";
 import { config } from "@/server/config";
 
-const PAGES = ["/", "/practice", "/people", "/columns", "/consult", "/location"];
+const PAGES = ["/", "/practice", "/people", "/fees", "/columns", "/about", "/consult", "/location"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();

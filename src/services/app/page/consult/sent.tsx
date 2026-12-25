@@ -13,7 +13,7 @@ export function Sent({ onAgain }: { onAgain(): void }) {
   useEffect(() => scrollTo(0, 0), [])
   return (
     <section className={cn(container, 'py-24 sm:py-36')} role="status">
-      <h1 className="font-serif text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-balance sm:text-[3.5rem]">{sampleSite ? '여기까지 견본이에요' : '잘 받았어요'}</h1>
+      <h1 className="font-serif text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-balance sm:text-[3.5rem]">{sampleSite ? '여기까지가 신청 과정이에요' : '잘 받았어요'}</h1>
       <p className="mt-5 max-w-xl text-title-md leading-relaxed font-normal text-pretty text-soft-foreground">
         {sampleSite ? '실제로 접수되지 않았고, 적은 내용은 이 브라우저에만 남아 있어요.' : '맡을 변호사가 읽어 보고 골라 주신 때에 연락드릴게요. 기다리시는 동안 업무분야에서 준비할 자료를 살펴보세요.'}
       </p>

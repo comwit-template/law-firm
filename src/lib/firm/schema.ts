@@ -41,6 +41,8 @@ export const practiceSchema = z.object({
   materials: z.array(text(60, "준비할 자료")).max(12),
 });
 
+export const CONSULT_DAYS = ["월", "화", "수", "목", "금"] as const;
+
 export const personSchema = z
   .object({
     name: text(20, "이름"),
@@ -54,12 +56,20 @@ export const personSchema = z
     /** 대한변호사협회에 등록한 전문분야. 켜지 않으면 화면에 나오지 않는다. */
     specialtyOn: z.boolean(),
     specialty: optional(20),
+    /** 바로 연락받을 주소. 비우면 화면에 나오지 않는다. */
+    email: z.union([z.literal(""), z.email("이메일 주소를 확인해 주세요.")]).default(""),
+    /** 상담하는 요일. 비우면 화면에 나오지 않는다. */
+    days: z.array(z.enum(CONSULT_DAYS)).default([]),
     portrait: imageSchema,
     /** 상담 자리에 앉은 큰 사진. 첫 화면과 구성원 상세에 쓴다. */
     scene: imageSchema,
+    /** 앉은 사진을 자를 자리(0 맨 위, 100 맨 아래). 여러 사람의 눈높이를 맞출 때 쓴다. */
+    sceneY: z.number().int().min(0).max(100).default(20),
   })
   .refine((value) => !value.specialtyOn || value.specialty, { path: ["specialty"], message: "등록한 분야 이름을 적어 주세요." });
 
+/** 칼럼 끝에 늘 붙는 안내 */
+export const COLUMN_NOTE = "일반적인 절차를 소개한 글이며 법률 자문이 아니에요. 사정에 따라 답이 달라질 수 있어요.";
 export const COLUMN_CATEGORIES = ["법률 칼럼", "소식"] as const;
 export const columnSchema = z.object({
   title: text(60, "제목"),
@@ -71,6 +81,10 @@ export const columnSchema = z.object({
   image: imageSchema.nullable(),
   postedOn: day,
   pinned: z.boolean(),
+  /** 법이 바뀌어 글을 다시 읽고 고친 날. 없으면 null. */
+  reviewedOn: day.nullable().default(null),
+  /** 글 끝에 붙는 안내 한 줄. 비우면 COLUMN_NOTE 를 쓴다. */
+  note: optional(160).default(""),
 });
 
 export const firmSchema = z.object({
@@ -88,6 +102,24 @@ export const firmSchema = z.object({
     mapUrl: link,
     guides: z.array(z.object({ title: text(20, "제목"), text: text(200, "내용") })).max(8),
   }),
+  /** 수임 안내. 금액을 비우면 '사건을 보고 계약서에 적어 드려요' 로 보인다. */
+  fees: z
+    .object({
+      lead: optional(200),
+      items: z.array(z.object({ name: text(20, "비용 이름"), text: text(200, "설명"), amount: optional(60) })).max(6),
+      /** 비용을 정하는 순서. 앞의 셋은 홈에도 나온다. */
+      rules: z.array(z.object({ title: text(40, "제목"), text: text(200, "내용") })).max(8),
+      questions: z.array(z.object({ question: text(60, "질문"), answer: text(300, "답") })).max(10),
+    })
+    .default({ lead: "", items: [], rules: [], questions: [] }),
+  /** 사무소 소개. 설립 연도, 수상, 처리 건수는 받지 않는다. */
+  about: z
+    .object({
+      lead: optional(200),
+      ways: z.array(z.object({ title: text(30, "제목"), text: text(200, "내용") })).max(6),
+      photos: z.array(z.object({ image: imageSchema, alt: optional(60) })).max(3, "사진은 3장까지 올릴 수 있어요."),
+    })
+    .default({ lead: "", ways: [], photos: [] }),
   contact: z.object({
     phone: text(30, "전화"),
     hours: optional(80),

@@ -1,17 +1,23 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { sampleFiles } from "../scripts/seed/firm";
 import {
-  adWords, columnSchema, consultSchema, findPeople, findPractices, firmSchema, homeSituations, matches, peopleFor, personSchema, practiceSchema,
+  adWords, columnSchema, consultSchema, findPeople, findPractices, firmSchema, homeSituations, matches, peopleFor, personSchema, practiceSchema, readingMinutes,
 } from "@/lib/firm";
 import { sampleConsult, sampleData } from "@/lib/sample-firm";
+import { siteConfig } from "@/lib/seo";
 import { SETUP_PROMPT } from "@/lib/setup-prompt";
+import brand from "@/lib/brand.json";
 
 const { firm, practices, people, columns } = sampleData;
 const consult = {
   practiceId: "lease", story: "계약이 끝났는데 보증금을 받지 못했어요.", name: "홍길동", method: "전화" as const,
   contact: "010-0000-0000", times: ["평일 오전" as const], privacyConsent: true as const,
 };
+const sources = (folder: string) =>
+  readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.(tsx?|css|json|mdx)$/.test(file))
+    .map((file) => ({ file, text: readFileSync(`${folder}/${file}`, "utf8") }));
 const reason = (input: unknown) => consultSchema.safeParse(input).error?.issues[0].message;
 
 describe("견본", () => {
@@ -39,6 +45,22 @@ describe("견본", () => {
   it("광고 규정에서 문제가 되기 쉬운 말이 없고, 전문은 등록한 분야를 적은 사람만 켠다", () => {
     expect(adWords(sampleData)).toEqual([]);
     for (const person of people) if (person.specialtyOn) expect(person.specialty, person.name).not.toBe("");
+  });
+  it("손님 화면의 글에도 그런 말이 없다", () => {
+    expect(adWords(siteConfig)).toEqual([]);
+    for (const { file, text } of [...sources("src/services/app"), ...sources("src/app/(app)")])
+      // 협회에 등록한 전문분야를 알리는 줄은 규정이 허용한다.
+      expect(adWords(text), file).toEqual([]);
+  });
+  it("사무소 이름은 brand.json 한 곳에만 적는다", () => {
+    expect(firm.name).toBe(brand.name);
+    expect(siteConfig.name).toBe(brand.name);
+    for (const { file, text } of [...sources("src"), ...sources(".storybook")])
+      if (file !== "lib/brand.json") expect(text.includes(brand.name), file).toBe(false);
+  });
+  it("비용에 금액을 지어내지 않고, 광고책임변호사를 적어 둔다", () => {
+    expect(JSON.stringify(firm.fees)).not.toMatch(/\d+\s?(만\s?)?원/);
+    expect(firm.contact.adLawyer).not.toBe("");
   });
   it("법 조문과 판례 번호가 없다", () => {
     expect(JSON.stringify(sampleData)).not.toMatch(/제\s?\d+\s?조|\d{4}\s?(다|도|므|두|헌[가-힣])\s?\d+|대법원/);
@@ -97,7 +119,34 @@ describe("상담 신청", () => {
   });
 });
 
-it("광고에서 다시 볼 말을 찾고, 사진 주소와 법학전문대학원은 지나친다", () => {
+it("예전에 저장한 내용에 새 칸이 없어도 읽는다", () => {
+  const { fees: _fees, about: _about, ...oldFirm } = firm;
+  expect(firmSchema.parse(oldFirm)).toMatchObject({ fees: { items: [] }, about: { photos: [] } });
+  const { email: _email, days: _days, sceneY: _sceneY, ...oldPerson } = people[0];
+  expect(personSchema.parse(oldPerson)).toMatchObject({ email: "", days: [], sceneY: 20 });
+});
+
+it("읽는 시간은 500자에 1분이고 1분보다 짧지 않다", () => {
+  expect(readingMinutes("짧은 글")).toBe(1);
+  expect(readingMinutes("가".repeat(500))).toBe(1);
+  expect(readingMinutes("가".repeat(501))).toBe(2);
+  expect(readingMinutes(`## ${"가".repeat(500)}`)).toBe(1);
+});
+
+it("광고에서 다시 볼 말을 찾는다", () => {
+  for (const [text, word] of [
+    ["지역 1등 사무소", "1등"], ["이혼 특화 로펌", "특화"], ["전관 변호사", "전관"], ["검사 출신", "출신"], ["높은 석방률", "석방률"], ["승소 사례 모음", "승소 사례"],
+    ["성공사례", "성공사례"], ["압도적인 결과", "압도적"], ["이혼 전담팀", "전담"], ["상속 전문가", "전문"], ["전문 변호사", "전문"], ["착수금 환불", "환불"], ["수임료 할인", "할인"],
+    ["첫 상담 무료", "무료"], ["최저 비용", "최저"], ["결과를 보장합니다", "보장"],
+  ])
+    expect(adWords(text), text).toContain(word);
+});
+it("뜻이 다른 말에는 뜨지 않는다", () => {
+  for (const text of ["정형외과 전문의 소견서", "전문가 의견을 받아", "전문가 감정", "전문 용어를 풀어", "판결 전문을 읽고", "전문심리위원", "최고장을 받았다면", "근저당의 채권최고액", "최저임금보다 적게", "공사 견적서", "사회보장 급여"])
+    expect(adWords(text), text).toEqual([]);
+});
+
+it("사진 주소와 법학전문대학원은 지나친다", () => {
   expect(adWords({ a: ["형사 전문 변호사", { b: "최고의 결과를 보장" }], url: "/최고.webp" })).toEqual(["전문", "최고", "보장"]);
-  expect(adWords("○○대학교 법학전문대학원, 등록 전문분야")).toEqual([]);
+  expect(adWords("법학전문대학원 졸업, 등록 전문분야")).toEqual([]);
 });

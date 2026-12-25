@@ -37,6 +37,8 @@ Table columns { // 법률 칼럼과 소식
   image text // ImageAsset JSON
   posted_on text [not null]
   pinned boolean [not null]
+  reviewed_on text // 법이 바뀌어 다시 읽고 고친 날
+  note text [not null] // 글 끝 안내 한 줄. 비우면 기본 문장
 }
 
 Table consults { // 상담 신청. 관리자만 읽고, 지우면 줄이 사라진다
