@@ -19,7 +19,9 @@
   }
   img {
     position: absolute;
-    top: -70px;
+    top: 0;
+    object-fit: cover;
+    height: 630px;
     right: 0;
     width: 560px;
   }
@@ -28,7 +30,7 @@
     bottom: 76px;
     left: 72px;
     margin: 0;
-    font-size: 104px;
+    font-size: 66px;
     font-weight: 600;
     line-height: 1.22;
     letter-spacing: -0.03em;
@@ -49,7 +51,7 @@
     fill: #24346e;
   }
 </style>
-<img src="../../public/firm/seo-ideun-table.webp" alt="" />
+<img src="../../public/firm/room.webp" alt="" />
 <p>
   <svg viewBox="0 0 40 40">
     <path d="M5 7.5 20 3v29.500L5 37Z" />
@@ -58,7 +60,7 @@
   </svg>
   <span></span>
 </p>
-<h1>무슨 일로<br />오셨나요?</h1>
+<h1>사건을 맡기기 전,<br />절차와 비용부터</h1>
 <script type="module">
   const brand = await (await fetch("../../src/lib/brand.json")).json();
   document.querySelector("span").textContent = brand.name;

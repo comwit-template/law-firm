@@ -89,7 +89,7 @@ export default function Search() {
         {people.length ? (
           <section>
             <h2 className={heading}>구성원 {people.length}</h2>
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-8 lg:grid-cols-5">
+            <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {people.map((person) => (
                 <li key={person.id}>
                   <PersonTile person={person} practices={practicesOf(directory.practices, person)} word={word} sizes="(min-width: 1024px) 18vw, 45vw" />

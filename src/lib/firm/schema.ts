@@ -60,9 +60,9 @@ export const personSchema = z
     email: z.union([z.literal(""), z.email("이메일 주소를 확인해 주세요.")]).default(""),
     /** 상담하는 요일. 비우면 화면에 나오지 않는다. */
     days: z.array(z.enum(CONSULT_DAYS)).default([]),
-    portrait: imageSchema,
+    portrait: imageSchema.nullable().default(null),
     /** 상담 자리에 앉은 큰 사진. 구성원 상세에 쓴다. */
-    scene: imageSchema,
+    scene: imageSchema.nullable().default(null),
     /** 앉은 사진을 자를 자리(0 맨 위, 100 맨 아래). 여러 사람의 눈높이를 맞출 때 쓴다. */
     sceneY: z.number().int().min(0).max(100).default(20),
   })

@@ -1,24 +1,22 @@
 import Link from 'next/link'
+import { ArrowRightIcon } from '@comwit/ui/icons'
 import { inquiryPath, type Person, type Practice } from '@/lib/firm'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Found } from './found'
 import { Photo } from './photo'
 
-/** 얼굴, 이름, 맡는 분야. 모든 얼굴을 같은 높이에 맞춘다. */
 export function PersonTile({ person, practices, practiceId, sizes, word = '', className }: { person: Person; practiceId?: string; practices: Practice[]; sizes: string; word?: string; className?: string }) {
   return (
-    <Link href={inquiryPath('/people/' + person.id, practiceId)} className={cn('group block', focusRing, className)}>
-      <span className="block overflow-hidden">
-        <Photo image={person.portrait} alt="" sizes={sizes} className="aspect-[4/5] w-full object-[50%_22%] transition-transform duration-slower ease-out group-hover:scale-[1.025]" />
+    <Link href={inquiryPath('/people/' + person.id, practiceId)} className={cn('group flex h-full items-center gap-4 border-t border-border-strong py-6', focusRing, className)}>
+      {person.portrait ? <Photo image={person.portrait} alt="" sizes={sizes} className="aspect-[4/5] w-[4.5rem] shrink-0 object-[50%_22%]" /> : null}
+      <span>
+        <span className="ink-line font-serif text-[1.45rem] font-medium"><Found text={person.name} word={word} /></span>
+        <span className="ml-2 text-label text-soft-foreground">{person.role}</span>
+        <span className="mt-2 block text-body leading-relaxed text-soft-foreground">{practices.map(({ title }) => title).join(', ')}</span>
+        {person.days.length ? <span className="mt-1 block text-label text-muted-foreground">상담 · {person.days.join(' · ')}</span> : null}
       </span>
-      <span className="mt-4 block font-serif text-title-lg font-medium">
-        <Found text={person.name} word={word} />
-        <span className="ml-2 font-sans text-label font-normal text-muted-foreground">{person.role}</span>
-      </span>
-      <span className="mt-1 block text-label leading-relaxed text-soft-foreground">
-        {practices.map(({ title }) => title).join(', ')}
-      </span>
+      <ArrowRightIcon className="ml-auto size-4 shrink-0 text-primary" />
     </Link>
   )
 }

@@ -75,3 +75,14 @@ it("사진이 빠지면 아무것도 넣지 않고, 다음 실행이 모두 채�
   await expect(seedFirm(missing)).rejects.toThrow("아직 올리지 않은");
   expect((await seedFirm(uploads)).added).toBe(TOTAL);
 });
+
+it("구성원 사진과 약력을 비워 두고 인물 사진을 이관하지 않는다", async () => {
+  await seedFirm(uploads);
+  const { people } = await live.findDirectory();
+  for (const member of people) {
+    expect(member.portrait).toBeNull();
+    expect(member.scene).toBeNull();
+    expect(member.career).toEqual([]);
+    expect(sampleFiles().some((file) => file.includes(member.id))).toBe(false);
+  }
+});

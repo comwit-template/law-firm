@@ -2,9 +2,9 @@
 
 import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
-import { focusRing } from '@/lib/interaction'
+import { practicesOf } from '@/lib/firm'
 import { cn } from '@/lib/utils'
-import { PageTitle, Photo, container, sectionTitle, textLink } from '@/services/app/_components'
+import { PageTitle, PersonTile, Photo, container, sectionTitle, textLink } from '@/services/app/_components'
 import { useFirm } from '@/services/app/state/firm'
 
 const gap = 'pt-16 sm:pt-28'
@@ -14,7 +14,7 @@ export default function About() {
   const firm = useFirm((state) => ({ info: state.info.suspend(), directory: state.directory.suspend() }))
   if (!firm.info.data) return null
   const { name, about, location, contact } = firm.info.data
-  const { people } = firm.directory.data
+  const { people, practices } = firm.directory.data
   const [lead, ...others] = about.photos
   const facts = [
     ['이름', name],
@@ -66,13 +66,10 @@ export default function About() {
               모두 보기 <ArrowRightIcon className="size-4" />
             </Link>
           </div>
-          <ul className="mt-6 grid grid-cols-4 gap-x-3 gap-y-6 border-t border-foreground pt-6 sm:mt-8 md:pt-8 lg:grid-cols-8 lg:gap-x-5">
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {people.map((person) => (
               <li key={person.id}>
-                <Link href={`/people/${person.id}`} className={cn('group block', focusRing)}>
-                  <Photo image={person.portrait} alt="" sizes="(min-width: 1024px) 150px, 22vw" className="aspect-[4/5] w-full object-[50%_22%]" />
-                  <span className="mt-2.5 block text-label font-semibold underline-offset-4 group-hover:underline">{person.name}</span>
-                </Link>
+                <PersonTile person={person} practices={practicesOf(practices, person)} sizes="90px" />
               </li>
             ))}
           </ul>

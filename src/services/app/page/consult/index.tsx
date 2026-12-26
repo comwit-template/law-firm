@@ -84,7 +84,7 @@ export default function Consult() {
       <PageTitle title="상담 신청">
         {sampleSite ? (
           <p className="mt-4 max-w-xl border-l-2 border-primary pl-4 text-body leading-relaxed text-primary">
-            견본 신청서입니다. 사무소에 전송하지 않으며 이 브라우저에만 저장합니다. 실제 개인정보는 입력하지 마세요.
+            입력 내용은 이 브라우저에만 저장하며 사무소에 전송하지 않습니다. 실제 개인정보는 입력하지 마세요.
           </p>
         ) : (
           <p className="mt-4 text-body leading-relaxed text-soft-foreground">변호사가 신청 내용을 검토한 뒤 연락해 상담 일정을 조율합니다.</p>
@@ -170,7 +170,7 @@ export default function Consult() {
             <p className="mb-5 text-body leading-relaxed text-soft-foreground">상담을 신청해도 예약이 확정되거나 사건 위임계약 또는 비밀유지계약이 체결되지는 않습니다.</p>
             {consult.error ? <p role="alert" className="mb-4 text-body font-medium text-destructive-strong">{consult.error}</p> : null}
             <Button type="submit" disabled={consult.sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
-              {consult.sending ? '처리 중…' : sampleSite ? '견본 신청 결과 보기' : '상담 신청서 제출'}
+              {consult.sending ? '처리 중…' : sampleSite ? '신청 내용 확인' : '상담 신청서 제출'}
             </Button>
           </div>
         </form>
@@ -179,7 +179,7 @@ export default function Consult() {
           <div className="sticky top-28">
             {person ? (
               <figure className="mb-7 flex items-center gap-5">
-                <Photo image={person.portrait} alt="" sizes="100px" className="aspect-[4/5] w-24 object-[50%_22%]" />
+                {person.portrait ? <Photo image={person.portrait} alt="" sizes="100px" className="aspect-[4/5] w-24 object-[50%_22%]" /> : null}
                 <figcaption>
                   <p className="text-label text-brass">희망 변호사</p>
                   <p className="mt-1 font-serif text-title-lg font-medium">{person.name} {person.role}</p>

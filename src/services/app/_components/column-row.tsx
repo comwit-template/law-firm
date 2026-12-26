@@ -21,7 +21,7 @@ export function ColumnRow({ column, author, lawyerId, word = '' }: { column: Col
         <span className="flex items-center gap-3 text-label text-muted-foreground md:w-64 md:justify-end">
           {author ? (
             <>
-              <Photo image={author.portrait} alt="" sizes="40px" className="size-10 rounded-full object-[50%_24%] md:order-last" />
+              {author.portrait ? <Photo image={author.portrait} alt="" sizes="40px" className="size-10 rounded-full object-[50%_24%] md:order-last" /> : null}
               <span className="md:text-right">
                 <span className="block font-semibold text-foreground">{author.name} {author.role}</span>
                 {column.dateLabel} · {readingMinutes(column.body)}분

@@ -36,7 +36,7 @@ export default function ColumnDetail() {
         <h1 className="mt-4 font-serif text-[2rem] leading-[1.35] font-medium tracking-[-0.04em] text-balance sm:text-[3rem]">{column.title}</h1>
         {author ? (
           <Link href={inquiryPath('/people/' + author.id, practice?.id)} className={cn('mt-7 inline-flex items-center gap-3.5 text-body', focusRing)}>
-            <Photo image={author.portrait} alt="" sizes="48px" className="size-12 rounded-full object-[50%_24%]" />
+            {author.portrait ? <Photo image={author.portrait} alt="" sizes="48px" className="size-12 rounded-full object-[50%_24%]" /> : null}
             <span className="ink-line font-semibold">{author.name} {author.role}</span>
           </Link>
         ) : null}

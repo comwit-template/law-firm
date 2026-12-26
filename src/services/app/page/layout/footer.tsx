@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import type { Firm } from '@/lib/firm'
-import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { useInquiry, container, textLink } from '@/services/app/_components'
 import { menu } from './menu'
@@ -35,7 +34,6 @@ export function Footer({ firm }: { firm: Firm }) {
           <p>
             {[contact.registration && `사업자등록번호 ${contact.registration}`, contact.adLawyer && `광고책임변호사 ${contact.adLawyer}`].filter(Boolean).join(' · ')}
           </p>
-          {sampleSite ? <p>사무소와 구성원, 연락처, 글은 모두 견본이며 사진은 AI로 만들었습니다.</p> : null}
         </div>
       </div>
     </footer>

@@ -233,7 +233,7 @@ export const columns: Item[] = [
     summary: "업무 범위, 지급 조건, 계약 기간, 해지 방법, 위약금을 확인합니다.",
     practiceId: "business",
     authorId: "moon-dogyeong",
-    image: wide("hands"),
+    image: null,
     body: `
 1. **업무 범위** · 결과물의 수량과 작업 횟수를 확인합니다.
 2. **대금 지급** · 금액과 지급일, 지급 조건을 확인합니다.

@@ -38,10 +38,10 @@ function PersonForm({ value, set, errors }: FormProps<'person'>) {
         {errors.practiceIds ? <p role="alert" className="text-caption text-destructive-strong">{errors.practiceIds}</p> : null}
       </div>
       <div className="flex flex-wrap gap-8">
-        <ImageField label="얼굴 사진 (세로)" image={value.portrait.url ? value.portrait : null} onChange={(portrait) => portrait && set({ portrait })} error={errors.portrait && '얼굴 사진을 골라 주세요.'} />
-        <ImageField label="상담 자리 사진 (세로)" image={value.scene.url ? value.scene : null} onChange={(scene) => scene && set({ scene })} error={errors.scene && '상담 자리 사진을 골라 주세요.'} />
+        <ImageField label="얼굴 사진 (세로)" removable image={value.portrait} onChange={(portrait) => set({ portrait })} error={errors.portrait && '얼굴 사진을 골라 주세요.'} />
+        <ImageField label="상담 자리 사진 (세로)" removable image={value.scene} onChange={(scene) => set({ scene })} error={errors.scene && '상담 자리 사진을 골라 주세요.'} />
       </div>
-      {value.scene.url ? <SceneHeight image={value.scene} y={value.sceneY} onChange={(sceneY) => set({ sceneY })} /> : null}
+      {value.scene ? <SceneHeight image={value.scene} y={value.sceneY} onChange={(sceneY) => set({ sceneY })} /> : null}
       <LinesEditor label="약력" noun="약력" lines={value.career} onChange={(career) => set({ career })} />
       {errors.career ? <p role="alert" className="text-caption text-destructive-strong">{errors.career}</p> : null}
       <div role="group" aria-label="상담하는 요일" className="space-y-2">
@@ -75,7 +75,7 @@ function PersonForm({ value, set, errors }: FormProps<'person'>) {
 }
 
 /** 구성원 상세에서 여러 사람의 눈높이를 맞춘다. 실제로 잘리는 모습을 보면서 옮긴다. */
-function SceneHeight({ image, y, onChange }: { image: PersonInput['scene']; y: number; onChange(y: number): void }) {
+function SceneHeight({ image, y, onChange }: { image: NonNullable<PersonInput['scene']>; y: number; onChange(y: number): void }) {
   const move = (step: number) => onChange(Math.min(100, Math.max(0, y + step)))
   return (
     <div role="group" aria-label="구성원 상세 사진 위치" className="space-y-2">
@@ -90,8 +90,7 @@ function SceneHeight({ image, y, onChange }: { image: PersonInput['scene']; y: n
   )
 }
 
-const empty = { url: '', width: 1, height: 1 }
-const blank = (): PersonInput => ({ name: '', role: '변호사', line: '', intro: '', practiceIds: [], career: [], specialtyOn: false, specialty: '', email: '', days: [], portrait: empty, scene: empty, sceneY: 20 })
+const blank = (): PersonInput => ({ name: '', role: '변호사', line: '', intro: '', practiceIds: [], career: [], specialtyOn: false, specialty: '', email: '', days: [], portrait: null, scene: null, sceneY: 20 })
 
 export default function AdminPeople() {
   const content = useAdminContent((state) => ({ practices: state.practice.load(every) }))

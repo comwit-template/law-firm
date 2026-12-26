@@ -1,13 +1,13 @@
 import type { Person } from "@/lib/firm";
-import { tall } from "./images";
 
-const person = (value: Omit<Person, "portrait" | "scene" | "specialtyOn" | "specialty" | "email">): Person => ({
-  ...value,
+type OptionalFields = "portrait" | "scene" | "specialtyOn" | "specialty" | "email";
+const person = (value: Omit<Person, OptionalFields> & Partial<Pick<Person, OptionalFields>>): Person => ({
   specialtyOn: false,
   specialty: "",
   email: "",
-  portrait: tall(value.id),
-  scene: tall(`${value.id}-table`),
+  portrait: null,
+  scene: null,
+  ...value,
 });
 
 /** 가상 인물의 약력은 비워 둔다. sceneY는 프로필 사진의 높이다. */

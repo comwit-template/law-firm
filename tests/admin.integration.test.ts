@@ -151,3 +151,27 @@ it("신청 시점의 희망 변호사를 관리자 목록과 상세에 표시하
   expect(await adminConsult.find(list.items[0].id)).toMatchObject({ practiceId: area.id, lawyerName: member.name });
   expect(await context.db!.select().from(consults)).toMatchObject([{ lawyerId: member.id, lawyerName: member.name }]);
 });
+
+it("관리자가 등록한 프로필과 상담 자리 사진만 공개하고 삭제 시 사진 자리를 남기지 않는다", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { PersonTile } = await import("@/services/app/_components/person-tile");
+  const directoryRow = async () => {
+    const member = (await firm.findDirectory()).people[0];
+    const html = renderToStaticMarkup(createElement(PersonTile, { person: member, practices: [], sizes: "90px" }));
+    return { member, html };
+  };
+  const noPhoto = { ...person, portrait: null, scene: null };
+  await adminContent.save("person", null, noPhoto);
+  const first = await directoryRow();
+  expect(first.html).toContain(person.name);
+  expect(first.html).not.toContain("<img");
+  await adminContent.save("person", first.member.id, person);
+  const updated = await directoryRow();
+  expect(updated.html).toContain(image.url);
+  expect(updated.member.scene).toEqual(image);
+  await adminContent.save("person", first.member.id, noPhoto);
+  const removed = await directoryRow();
+  expect(removed.html).not.toContain("<img");
+  expect(removed.member.scene).toBeNull();
+});

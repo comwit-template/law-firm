@@ -15,8 +15,8 @@ export function HeroSection({ firm }: { firm: Firm }) {
       <div className={cn(container, 'flex min-h-[14rem] flex-col justify-center py-7 sm:min-h-[21rem] sm:py-12')}>
         <h1 className="max-w-[9.8em] font-serif text-[2rem] leading-[1.36] font-medium tracking-[-0.04em] text-balance whitespace-pre-line sm:text-[3.375rem] lg:text-[3.75rem]">{firm.welcome.question}</h1>
         <nav aria-label="법인 소개" className="mt-4 flex flex-wrap gap-x-8 sm:mt-7">
+          <Link href={feesUrl} className={cn(textLink, 'gap-3 font-semibold text-primary-foreground')}>수임 절차와 비용 <ArrowRightIcon /></Link>
           <Link href="/about" className={cn(textLink, 'gap-3 font-medium text-primary-foreground')}>사무소 소개 <ArrowRightIcon /></Link>
-          <Link href={feesUrl} className={cn(textLink, 'gap-3 font-medium text-primary-foreground')}>수임 안내 <ArrowRightIcon /></Link>
         </nav>
       </div>
     </section>

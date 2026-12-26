@@ -14,9 +14,9 @@ export function Sent({ practice, lawyer, onAgain }: { practice?: Practice; lawye
   useEffect(() => scrollTo(0, 0), [])
   return (
     <section className={cn(container, 'py-24 sm:py-36')} role="status">
-      <h1 className="font-serif text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-balance sm:text-[3.5rem]">{sampleSite ? '견본 신청을 마쳤습니다.' : '상담 신청을 접수했습니다.'}</h1>
+      <h1 className="font-serif text-[2.25rem] leading-tight font-medium tracking-[-0.035em] text-balance sm:text-[3.5rem]">{sampleSite ? '신청 내용 확인' : '상담 신청을 접수했습니다.'}</h1>
       <p className="mt-5 max-w-xl text-title-md leading-relaxed font-normal text-pretty text-soft-foreground">
-        {sampleSite ? '사무소에 접수하지 않았습니다. 이 브라우저에 저장한 내용은 아래에서 지울 수 있습니다.' : '사무소에서 신청 내용을 검토한 뒤 담당 가능 여부와 상담 일정을 안내합니다.'}
+        {sampleSite ? '사무소에 전송하지 않았습니다. 이 브라우저에 저장한 내용은 아래에서 지울 수 있습니다.' : '사무소에서 신청 내용을 검토한 뒤 담당 가능 여부와 상담 일정을 안내합니다.'}
       </p>
       {practice ? <p className="mt-6 text-body">{practice.title} · 희망 변호사 {lawyer?.name ?? '미지정'}</p> : null}
       <div className="mt-10 flex flex-wrap gap-3">

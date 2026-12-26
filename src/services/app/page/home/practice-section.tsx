@@ -62,16 +62,18 @@ export function PracticeSection({ directory, columns }: { directory: Directory; 
         </div>
         <div className="lg:border-l lg:border-border lg:pl-12">
           <h3 className="text-label font-semibold tracking-wide text-brass">담당 변호사</h3>
-          <ul className="mt-3 grid gap-5 sm:grid-cols-2 sm:gap-7">
+          <ul className="mt-3 grid gap-4 sm:grid-cols-2 sm:gap-7">
             {team.slice(0, 2).map((member) => (
               <li key={member.id}>
                 <Link href={'/people/' + member.id + '?practice=' + practice.id} className={cn('group flex items-center gap-4', focusRing)}>
-                  <Photo image={member.portrait} alt="" sizes="110px" className="aspect-[4/5] w-[4.5rem] shrink-0 object-[50%_20%] sm:w-[6.5rem]" />
+                  {member.portrait ? <Photo image={member.portrait} alt="" sizes="110px" className="aspect-[4/5] w-[4.5rem] shrink-0 object-[50%_20%] sm:w-[6.5rem]" /> : null}
                   <span>
-                    <span className="ink-line font-serif text-title-lg font-medium">{member.name}</span>
+                    <span className="ink-line font-serif text-[1.55rem] font-medium">{member.name}</span>
                     <span className="ml-2 text-label text-soft-foreground">{member.role}</span>
                     <span className="mt-1.5 block text-label leading-relaxed text-soft-foreground">{member.practiceIds[0] === practice.id ? member.line : practice.title}</span>
+                    {member.days.length ? <span className="mt-1 block text-label text-muted-foreground">상담 · {member.days.join(' · ')}</span> : null}
                   </span>
+                  <ArrowRightIcon className="ml-auto size-4 shrink-0 text-primary" />
                 </Link>
               </li>
             ))}

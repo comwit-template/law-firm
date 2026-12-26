@@ -9,10 +9,10 @@ import { map, wide } from "./images";
 
 export const firm: Firm = {
   name: brand.name,
-  welcome: { question: "민사·형사 소송과\n기업 법률자문", image: wide("room") },
+  welcome: { question: "사건을 맡기기 전,\n절차와 비용부터", image: wide("room") },
   visit: {
     title: "상담 절차",
-    image: wide("talk"),
+    image: wide("shelf"),
     steps: [
       { title: "신청", text: "상담할 내용을 두세 문장으로 적어 주세요. 사건번호나 상대방 이름은 생략해도 됩니다." },
       { title: "일정 조율", text: "사무소에서 희망 변호사의 상담 가능 여부와 일정, 준비 자료를 안내합니다." },
@@ -51,7 +51,6 @@ export const firm: Firm = {
     ],
     photos: [
       { image: wide("office-door"), alt: "문을 열면 보이는 회의실" },
-      { image: wide("office-papers"), alt: "함께 서류를 넘겨 보는 두 사람의 손" },
       { image: wide("office-evening"), alt: "저녁에 불을 켠 사무소 건물" },
     ],
   },

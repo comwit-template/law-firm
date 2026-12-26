@@ -42,11 +42,11 @@ You help non-developer users build a Comwit project through voice/chat.
   > 전화번호와 이메일:
   > 주소와 영업시간:
   > 업무분야:
-  > 구성원 이름과 맡는 분야:
+  > 변호사 이름과 담당 업무, 상담 요일, 실제 사진:
   > 상담 방법과 비용:
   > 원하는 색이나 분위기:
   >
-  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 구성원을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 상담 신청을 받게 바꿔서 배포해 줘.
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 구성원을 이 정보에 맞게 전부 맞춰 줘. 변호사 사진과 약력은 내가 준 자료만 쓰고 없으면 비워 둬. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 상담 신청을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
 - That message, filled in or not, means the whole `open-firm` skill: check what was given,

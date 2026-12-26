@@ -42,13 +42,14 @@ export default function PracticeDetail() {
           <h2 className={sectionTitle}>담당 변호사</h2>
           <ul className="mt-6 grid gap-x-12 border-t border-foreground lg:grid-cols-2">
             {team.map((person) => (
-              <li key={person.id} className="grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 border-b border-border py-5 sm:grid-cols-[7rem_minmax(0,1fr)]">
-                <Photo image={person.portrait} alt="" sizes="125px" className="aspect-[4/5] w-full object-[50%_22%]" />
+              <li key={person.id} className={cn('border-b border-border py-5', person.portrait && 'grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[7rem_minmax(0,1fr)]')}>
+                {person.portrait ? <Photo image={person.portrait} alt="" sizes="125px" className="aspect-[4/5] w-full object-[50%_22%]" /> : null}
                 <div>
                   <Link className="inline-flex min-h-11 items-center gap-3" href={inquiryPath('/people/' + person.id, practice.id)}>
                     <span className="ink-line font-serif text-title-lg font-medium">{person.name}</span>
                     <span className="text-label text-soft-foreground">{person.role}</span>
                   </Link>
+                  {person.practiceIds[0] === practice.id ? <p className="mb-2 text-body">{person.line}</p> : null}
                   {person.days.length ? <p className="text-label text-soft-foreground">상담 요일 · {person.days.join(' · ')}</p> : null}
                   <div className="mt-1 flex flex-wrap gap-x-5">
                     <Link className={cn(textLink, 'text-label underline underline-offset-4')} href={inquiryPath('/people/' + person.id, practice.id)}>프로필 보기</Link>
