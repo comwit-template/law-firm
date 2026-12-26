@@ -51,8 +51,8 @@ export const firm: Firm = {
     ],
     photos: [
       { image: wide("office-door"), alt: "문을 열면 보이는 회의실" },
-      { image: wide("office-papers"), alt: "서류에 글을 적는 손" },
-      { image: wide("office-evening"), alt: "사무소가 있는 붉은 벽돌 건물" },
+      { image: wide("office-papers"), alt: "함께 서류를 넘겨 보는 두 사람의 손" },
+      { image: wide("office-evening"), alt: "저녁에 불을 켠 사무소 건물" },
     ],
   },
   location: {

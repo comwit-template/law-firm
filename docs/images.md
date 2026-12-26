@@ -6,7 +6,6 @@
 - 먼저 `room`과 `wall`을 만들고, 나머지에는 이 두 장을 참고로 붙였습니다. 새 구성원을 더할 때도 두 장을 붙이고 아래의 방 설명을 그대로 넣으면 같은 방, 같은 빛으로 보입니다. `wall`은 화면에 쓰지 않아 저장소에 없으니 `room`을 붙이세요.
 - 구성원마다 두 장입니다. `이름-table`은 첫 화면과 상세의 상담 자리, `이름`은 목록의 얼굴입니다. 실제 구성원의 사진을 AI로 바꾸지 말고, 같은 벽과 옆빛으로 새로 찍어 주세요.
 - 만든 뒤에는 열어서 얼굴, 손가락, 글자가 없는지 확인합니다.
-- `office-papers`, `office-evening`에는 지금 `hands`, `street`와 같은 사진이 들어 있습니다.
 - `map`(약도), `public/og.png`, 아이콘은 코드로 그렸습니다.
 
 ## 회의실과 건물
@@ -138,6 +137,18 @@ A traditional Korean wooden name seal standing next to an open round red ink pad
 ### online
 
 A closed silver laptop with no logo, a small film camera with no brand marks, and three blank photo prints. Landscape 3:2 (1536x1024). Quiet still life photographed from a low three-quarter angle on the same walnut table, plenty of empty table around the objects, off-white wall behind, long soft shadows to the right. The attached pictures show only the room, wall and light to match; do not copy any object placement exactly and do not reuse any person from them. Photorealistic editorial photograph, natural low winter sunlight only, clean neutral whites (not cream, not yellow, not sepia), deep blue-black shadows, quiet and warm mood, true-to-life skin with visible texture, 50-85mm lens, fine film grain. Not a glossy corporate stock photo: no crossed arms, no gavel, no scales of justice, no skyscrapers, no wall of law books, no flags. No readable text, no letters, no logos, no signage, no watermark. Any paper is blank or has only illegible soft pen strokes.
+
+## 사무소
+
+### office-papers
+
+Close view across the corner of the same walnut table: the hands of two different people going through one stack of papers together. A woman's hand in a navy cardigan sleeve turns a page from the left, a man's hand in a light grey wool sleeve holds the lower edge flat and points at one line from the right. Only hands and forearms, no faces. The pages are blank or show only faint illegible grey lines. A black fountain pen lies closed beside the stack. The man's hand rests palm down and relaxed with the thumb and all four fingers clearly visible and separate (five digits), the index finger, the one next to the thumb, touching the line. The woman pinches the page corner between thumb and index finger with her other three fingers loosely curled behind. Exactly two hands in the picture. Ordinary slightly worn sheets, an everyday snapshot feeling, not a polished stock photo. Landscape 3:2 (1536x1024). THE ROOM (identical in every picture): a calm meeting room on the second floor of an old low-rise brick building in Seoul. Off-white plaster walls with a faint hand-trowelled texture, a long dark walnut table with a matte worn surface, simple chairs with deep navy wool seats, one tall slim black steel-framed window on the left, wide oak floorboards. Low late-afternoon winter sun comes in from the left and lays long slanted patches of window light on the wall and table. Photorealistic editorial photograph, natural low winter sunlight only, clean neutral whites (not cream, not yellow, not sepia), deep blue-black shadows, quiet and warm mood, true-to-life skin with visible texture, 50-85mm lens, fine film grain. Not a glossy corporate stock photo: no crossed arms, no gavel, no scales of justice, no skyscrapers, no wall of law books, no flags. No readable text, no letters, no logos, no signage, no watermark. Any paper is blank or has only illegible soft pen strokes.
+
+## 저녁의 건물
+
+### office-evening
+
+THE SAME building and street as in the attached picture, same camera position, same three-storey red-brown brick house, same windows, same wooden door, same tree in front and same stone walls beside it, now at blue hour just after sunset in winter: clear deep blue sky, warm light on in the three windows of the TOP floor and one window below it, soft light falling on the bare branches, the street almost dark, a little old snow on the kerb. Nobody on the street. No signs, no letters on the building or the door. Landscape 3:2 (1536x1024). Photorealistic editorial photograph, natural low winter sunlight only, clean neutral whites (not cream, not yellow, not sepia), deep blue-black shadows, quiet and warm mood, true-to-life skin with visible texture, 50-85mm lens, fine film grain. Not a glossy corporate stock photo: no crossed arms, no gavel, no scales of justice, no skyscrapers, no wall of law books, no flags. No readable text, no letters, no logos, no signage, no watermark. Any paper is blank or has only illegible soft pen strokes.
 
 ## 칼럼과 소식
 
