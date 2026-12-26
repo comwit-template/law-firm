@@ -8,7 +8,7 @@ import { homeSituations, peopleFor, type Column, type Directory } from '@/lib/fi
 import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
-import { Photo, container, sectionTitle, textLink } from '@/services/app/_components'
+import { Portrait, container, sectionTitle, textLink } from '@/services/app/_components'
 
 export function PracticeSection({ directory, columns }: { directory: Directory; columns: Column[] }) {
   const tabs = useRef<HTMLDivElement>(null)
@@ -66,7 +66,7 @@ export function PracticeSection({ directory, columns }: { directory: Directory; 
             {team.slice(0, 2).map((member) => (
               <li key={member.id}>
                 <Link href={'/people/' + member.id + '?practice=' + practice.id} className={cn('group flex items-center gap-4', focusRing)}>
-                  {member.portrait ? <Photo image={member.portrait} alt="" sizes="110px" className="aspect-[4/5] w-[4.5rem] shrink-0 object-[50%_20%] sm:w-[6.5rem]" /> : null}
+                  <Portrait image={member.portrait} sizes="110px" className="aspect-[4/5] w-[4.5rem] shrink-0 object-[50%_20%] sm:w-[6.5rem]" />
                   <span>
                     <span className="ink-line font-serif text-[1.55rem] font-medium">{member.name}</span>
                     <span className="ml-2 text-label text-soft-foreground">{member.role}</span>

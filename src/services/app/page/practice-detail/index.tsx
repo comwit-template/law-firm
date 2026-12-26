@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { peopleFor, inquiryPath } from '@/lib/firm'
 import { Button } from '@/lib/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Missing, Photo, RelatedColumns, bigButton, container, sectionTitle, useDetailId, useInquiry, textLink } from '@/services/app/_components'
+import { Missing, Photo, Portrait, showPortrait, RelatedColumns, bigButton, container, sectionTitle, useDetailId, useInquiry, textLink } from '@/services/app/_components'
 import { useFirm } from '@/services/app/state/firm'
 import { Materials } from './materials'
 
@@ -42,8 +42,8 @@ export default function PracticeDetail() {
           <h2 className={sectionTitle}>담당 변호사</h2>
           <ul className="mt-6 grid gap-x-12 border-t border-foreground lg:grid-cols-2">
             {team.map((person) => (
-              <li key={person.id} className={cn('border-b border-border py-5', person.portrait && 'grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[7rem_minmax(0,1fr)]')}>
-                {person.portrait ? <Photo image={person.portrait} alt="" sizes="125px" className="aspect-[4/5] w-full object-[50%_22%]" /> : null}
+              <li key={person.id} className={cn('border-b border-border py-5', showPortrait(person.portrait) && 'grid grid-cols-[5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[7rem_minmax(0,1fr)]')}>
+                <Portrait image={person.portrait} sizes="125px" className="aspect-[4/5] w-full object-[50%_22%]" />
                 <div>
                   <Link className="inline-flex min-h-11 items-center gap-3" href={inquiryPath('/people/' + person.id, practice.id)}>
                     <span className="ink-line font-serif text-title-lg font-medium">{person.name}</span>

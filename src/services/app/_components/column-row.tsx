@@ -3,7 +3,7 @@ import { inquiryPath, readingMinutes, type Column, type Person } from '@/lib/fir
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Found } from './found'
-import { Photo } from './photo'
+import { Portrait } from './photo'
 
 /** 칼럼과 소식 한 줄. 글은 글로 보여 주고, 쓴 사람의 얼굴만 작게 둔다. */
 export function ColumnRow({ column, author, lawyerId, word = '' }: { column: Column; lawyerId?: string; author?: Person; word?: string }) {
@@ -21,7 +21,7 @@ export function ColumnRow({ column, author, lawyerId, word = '' }: { column: Col
         <span className="flex items-center gap-3 text-label text-muted-foreground md:w-64 md:justify-end">
           {author ? (
             <>
-              {author.portrait ? <Photo image={author.portrait} alt="" sizes="40px" className="size-10 rounded-full object-[50%_24%] md:order-last" /> : null}
+              <Portrait image={author.portrait} sizes="40px" className="size-10 rounded-full object-[50%_24%] md:order-last" />
               <span className="md:text-right">
                 <span className="block font-semibold text-foreground">{author.name} {author.role}</span>
                 {column.dateLabel} · {readingMinutes(column.body)}분

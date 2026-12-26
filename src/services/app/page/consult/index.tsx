@@ -13,7 +13,7 @@ import { Textarea } from '@/lib/components/ui/textarea'
 import { fieldErrors } from '@/lib/form-errors'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { PageTitle, Photo, bigButton, container } from '@/services/app/_components'
+import { PageTitle, Portrait, bigButton, container } from '@/services/app/_components'
 import { useConsult } from '@/services/app/state/consult'
 import { useFirm } from '@/services/app/state/firm'
 import { Sent } from './sent'
@@ -179,7 +179,7 @@ export default function Consult() {
           <div className="sticky top-28">
             {person ? (
               <figure className="mb-7 flex items-center gap-5">
-                {person.portrait ? <Photo image={person.portrait} alt="" sizes="100px" className="aspect-[4/5] w-24 object-[50%_22%]" /> : null}
+                <Portrait image={person.portrait} sizes="100px" className="aspect-[4/5] w-24 object-[50%_22%]" />
                 <figcaption>
                   <p className="text-label text-brass">희망 변호사</p>
                   <p className="mt-1 font-serif text-title-lg font-medium">{person.name} {person.role}</p>
