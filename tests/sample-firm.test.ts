@@ -105,6 +105,12 @@ describe("찾기", () => {
 });
 
 describe("상담 신청", () => {
+  it("상담 내용은 앞뒤 공백을 뺀 10~500자만 받는다", () => {
+    for (const n of [9, 10, 500, 501]) {
+      const input = { ...consult, story: `  ${"가".repeat(n)}  ` };
+      expect(consultSchema.safeParse(input).success).toBe(n >= 10 && n <= 500);
+    }
+  });
   it("주민등록번호처럼 보이는 숫자를 받지 않는다", () => {
     for (const number of ["900101-1234567", "9001011234567", "900101 - 2234567"]) expect(reason({ ...consult, story: `제 번호는 ${number} 입니다.` })).toContain("주민등록번호");
     expect(reason({ ...consult, story: "보증금 200000000원을 못 받았어요." })).toBeUndefined();
@@ -114,7 +120,7 @@ describe("상담 신청", () => {
     expect(reason({ ...consult, contact: "연락처" })).toContain("전화번호");
     expect(reason({ ...consult, method: "이메일", contact: "a@example.com" })).toBeUndefined();
     expect(reason({ ...consult, privacyConsent: false })).toContain("동의");
-    expect(reason({ ...consult, times: [] })).toContain("때를");
+    expect(reason({ ...consult, times: [] })).toContain("시간대");
     expect(reason({ ...consult, practiceId: "" })).toBeUndefined();
   });
 });

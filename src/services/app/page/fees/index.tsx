@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { Button } from '@/lib/components/ui/button'
 import { cn } from '@/lib/utils'
 import { PageTitle, bigButton, container, sectionTitle } from '@/services/app/_components'
@@ -10,6 +11,7 @@ const rowTitle = 'font-serif text-[1.375rem] leading-snug font-medium tracking-[
 
 /** 비용이 무엇이고 어떻게 정하는지. 금액을 적지 않은 칸은 계약서에 적는다고 알린다. */
 export default function Fees() {
+  const practiceId = useSearchParams().get('practice')
   const firm = useFirm((state) => ({ info: state.info.suspend() }))
   if (!firm.info.data) return null
   const { fees, contact } = firm.info.data
@@ -26,7 +28,7 @@ export default function Fees() {
               <div key={index} className="grid gap-x-10 gap-y-2 border-b border-border py-6 md:grid-cols-[10rem_minmax(0,1fr)] md:py-8 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,19rem)]">
                 <dt className="font-serif text-[1.5rem] leading-snug font-medium tracking-[-0.03em] text-primary md:text-[1.625rem]">{item.name}</dt>
                 <dd className="text-body leading-[1.75] text-pretty text-soft-foreground">{item.text}</dd>
-                <dd className="text-body leading-[1.75] font-semibold text-pretty md:col-start-2 lg:col-start-auto lg:text-right">{item.amount || '사건을 보고 계약서에 적어 드려요'}</dd>
+                <dd className="text-body leading-[1.75] font-semibold text-pretty md:col-start-2 lg:col-start-auto lg:text-right">{item.amount || '위임계약서에 명시합니다.'}</dd>
               </div>
             ))}
           </dl>
@@ -35,7 +37,7 @@ export default function Fees() {
 
       {fees.rules.length ? (
         <section className={cn(container, 'pt-16 sm:pt-28')}>
-          <h2 className={sectionTitle}>비용은 이렇게 정해요</h2>
+          <h2 className={sectionTitle}>수임료 산정 절차</h2>
           <ol className="mt-6 grid gap-x-14 border-t border-foreground sm:mt-8 lg:grid-cols-3">
             {fees.rules.map((rule, index) => (
               <li key={index} className="border-b border-border py-6">
@@ -50,7 +52,7 @@ export default function Fees() {
 
       {fees.questions.length ? (
         <section className={cn(container, 'grid gap-x-14 gap-y-6 pt-16 sm:pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]')}>
-          <h2 className={sectionTitle}>자주 묻는 것</h2>
+          <h2 className={sectionTitle}>자주 묻는 질문</h2>
           <dl className="border-t border-foreground">
             {fees.questions.map((item, index) => (
               <div key={index} className="border-b border-border py-6">
@@ -63,9 +65,9 @@ export default function Fees() {
       ) : null}
 
       <section className={cn(container, 'flex flex-wrap items-center gap-x-8 gap-y-5 pt-12 pb-20 sm:pt-16 sm:pb-32')}>
-        <Button asChild className={bigButton}><Link href="/consult">상담 신청</Link></Button>
+        <Button asChild className={bigButton}><Link href={practiceId ? `/consult?practice=${encodeURIComponent(practiceId)}` : '/consult'}>상담 신청</Link></Button>
         <p className="text-body text-soft-foreground">
-          상담료는 전화로 알려 드려요. <a href={`tel:${contact.phone}`} className="font-semibold whitespace-nowrap text-foreground underline-offset-4 hover:underline">{contact.phone}</a>
+          비용 문의 <a href={`tel:${contact.phone}`} className="font-semibold whitespace-nowrap text-foreground underline-offset-4 hover:underline">{contact.phone}</a>
         </p>
       </section>
     </>

@@ -4,7 +4,7 @@ import brand from "@/lib/brand.json";
 export const siteConfig = {
   name: brand.name,
   title: `${brand.name} | 무슨 일로 오셨나요?`,
-  description: "보증금, 이혼, 상속, 월급, 사고. 지금 겪는 일을 고르면 맡을 변호사와 준비할 자료를 알려 드려요.",
+  description: "임대차, 이혼, 상속, 임금 체불 등 상황별로 담당 변호사와 상담 준비 자료를 안내합니다.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

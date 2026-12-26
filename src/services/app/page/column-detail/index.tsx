@@ -48,7 +48,7 @@ export default function ColumnDetail() {
         />
         {note || column.reviewedOn ? (
           <div className="mt-12 space-y-1 border-t border-border pt-5 text-label leading-relaxed text-soft-foreground">
-            {column.reviewedOn ? <p>{dayLabel(column.reviewedOn)}에 다시 읽고 고쳤어요.</p> : null}
+            {column.reviewedOn ? <p>최종 검토일 · {dayLabel(column.reviewedOn)}</p> : null}
             {note ? <p>{note}</p> : null}
           </div>
         ) : null}

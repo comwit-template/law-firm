@@ -13,7 +13,7 @@ export function PeopleSection({ directory }: { directory: Directory }) {
   return (
     <section>
       <div className={cn(container, 'flex items-end justify-between gap-6 pb-8')}>
-        <h2 className={sectionTitle}>맞은편에 앉을 사람들</h2>
+        <h2 className={sectionTitle}>변호사 소개</h2>
         <Link href="/people" className={cn(textLink, 'shrink-0')}>
           모두 보기 <ArrowRightIcon className="size-4" />
         </Link>

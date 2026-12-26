@@ -66,7 +66,7 @@ export default function Columns() {
             ))}
           </ul>
         ) : (
-          <p className="border-t border-foreground py-16 text-title-md font-normal text-soft-foreground">아직 올린 글이 없어요.</p>
+          <p className="border-t border-foreground py-16 text-title-md font-normal text-soft-foreground">조건에 맞는 글이 없습니다.</p>
         )}
         <Pager page={page} totalPages={totalPages} onChange={(next) => { show({ page: next > 1 ? String(next) : '' }); scrollTo(0, 0) }} className="mt-10" />
       </section>

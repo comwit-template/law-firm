@@ -6,7 +6,7 @@ import Consult from "@/services/app/page/consult"
 
 export const metadata: Metadata = buildMetadata({
   title: "상담 신청",
-  description: "어떤 일인지 두세 문장만 남겨 주시면 맡을 변호사가 연락드려요.",
+  description: "상담 분야와 문의 내용, 연락 방법과 희망 시간대를 작성하는 상담 신청서입니다.",
   path: "/consult",
 })
 

@@ -40,7 +40,7 @@ export default function People() {
             ))}
           </ul>
         ) : (
-          <p className="py-16 text-title-md font-normal text-soft-foreground">‘{word}’(으)로 찾은 사람이 없어요.</p>
+          <p className="py-16 text-title-md font-normal text-soft-foreground">조건에 맞는 구성원이 없습니다. 이름이나 업무분야를 다시 확인해 주세요.</p>
         )}
       </section>
     </>

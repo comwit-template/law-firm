@@ -53,9 +53,10 @@ export default function Consult() {
   if (consult.sent)
     return (
       <Sent
+        practiceId={draft.practiceId}
         onAgain={() => {
           consult.actions.reset()
-          setDraft(blank(''))
+          setDraft(blank(draft.practiceId))
         }}
       />
     )
@@ -72,10 +73,18 @@ export default function Consult() {
 
   return (
     <>
-      <PageTitle title="상담 신청" />
+      <PageTitle title="상담 신청">
+        {sampleSite ? (
+          <p className="mt-4 max-w-xl border-l-2 border-primary pl-4 text-body leading-relaxed text-primary">
+            견본 신청서입니다. 사무소에 전송하지 않으며 이 브라우저에만 저장합니다. 실제 개인정보는 입력하지 마세요.
+          </p>
+        ) : (
+          <p className="mt-4 text-body leading-relaxed text-soft-foreground">신청 내용을 검토한 뒤 연락드립니다. 상담 일정은 연락을 통해 정합니다.</p>
+        )}
+      </PageTitle>
       <div className={cn(container, 'grid gap-12 pb-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-24')}>
         <form onSubmit={submit} noValidate className="space-y-10">
-          <Pick label="어떤 일인가요?">
+          <Pick label="상담 분야">
             {practices.map(({ id, title }) => (
               <Choice key={id} on={draft.practiceId === id} onClick={() => set({ practiceId: id })}>{title}</Choice>
             ))}
@@ -83,11 +92,11 @@ export default function Consult() {
           </Pick>
 
           <div>
-            <TextField label="지금 상황" required error={errors.story}>
-              <Textarea value={draft.story} onChange={(event) => set({ story: event.target.value })} maxLength={600} placeholder="계약이 두 달 전에 끝났는데 보증금을 받지 못했어요." className="min-h-40 bg-card px-4 py-3.5 text-body leading-relaxed" />
+            <TextField label="상담 내용" required error={errors.story}>
+              <Textarea value={draft.story} onChange={(event) => set({ story: event.target.value })} maxLength={500} placeholder="계약이 두 달 전에 끝났는데 보증금을 받지 못했어요." className="min-h-40 bg-card px-4 py-3.5 text-body leading-relaxed" />
             </TextField>
             <p className="mt-3 border-l-2 border-primary pl-3.5 text-label leading-relaxed text-soft-foreground">
-              상대방 이름, 주민등록번호, 계좌번호는 적지 마세요. 자세한 이야기는 만나서 들을게요.
+              10~500자로 작성해 주세요. 상대방 이름, 주민등록번호, 계좌번호는 입력하지 마세요.
             </p>
           </div>
 
@@ -96,7 +105,7 @@ export default function Consult() {
           </TextField>
 
           <div className="space-y-4">
-            <Pick label="어떻게 연락드릴까요?">
+            <Pick label="연락 방법">
               {CONTACT_METHODS.map((method) => (
                 <Choice key={method} on={draft.method === method} onClick={() => set({ method, ...((method === '이메일') !== (draft.method === '이메일') && { contact: '' }) })}>{method}</Choice>
               ))}
@@ -107,13 +116,13 @@ export default function Consult() {
                 value={draft.contact}
                 onChange={(event) => set({ contact: event.target.value })}
                 autoComplete={draft.method === '이메일' ? 'email' : 'tel'}
-                placeholder={draft.method === '이메일' ? 'name@example.com' : '연락받으실 번호'}
+                placeholder={draft.method === '이메일' ? 'name@example.com' : '연락 가능한 전화번호'}
                 className="h-[3.375rem] max-w-sm bg-card px-4 text-body"
               />
             </TextField>
           </div>
 
-          <Pick label="언제 연락드리면 좋을까요?" error={errors.times}>
+          <Pick label="연락 희망 시간대 (필수, 복수 선택 가능)" error={errors.times}>
             {CONTACT_TIMES.map((time) => {
               const on = draft.times.includes(time)
               return <Choice key={time} on={on} onClick={() => set({ times: on ? draft.times.filter((other) => other !== time) : [...draft.times, time] })}>{time}</Choice>
@@ -121,22 +130,22 @@ export default function Consult() {
           </Pick>
 
           <div className="border-t border-border pt-6">
-            <Label className="flex min-h-8 cursor-pointer items-center gap-3 text-body font-semibold">
+            <Label className="flex min-h-11 cursor-pointer items-center gap-3 text-body font-semibold">
               <Checkbox checked={draft.privacyConsent} onCheckedChange={(privacyConsent) => set({ privacyConsent })} aria-invalid={errors.privacyConsent ? true : undefined} className="size-6" />
-              개인정보 수집·이용에 동의해요 (필수)
+              개인정보 수집·이용 동의 (필수)
             </Label>
             <p className="mt-2 pl-9 text-label leading-relaxed text-soft-foreground">
-              이름, 연락처, 적어 주신 상황을 상담 연락에만 쓰고 1년 뒤에 지워요. 동의하지 않으면 신청할 수 없고, 전화로 상담하실 수 있어요.
+              {sampleSite ? '견본에서는 동의 절차만 확인합니다. 실제 상담 신청이나 예약은 접수하지 않습니다.' : '이름, 연락처, 상담 내용과 연락 희망 조건을 상담 연락에만 사용하고 1년 후 삭제합니다. 동의를 거부하시면 온라인 신청이 제한되며 전화로 문의하실 수 있습니다.'}
             </p>
             {errors.privacyConsent ? <p role="alert" className="mt-1.5 pl-9 text-label font-medium text-destructive-strong">{errors.privacyConsent}</p> : null}
           </div>
 
           <div>
-            <p className="mb-5 text-body leading-relaxed text-soft-foreground">신청만으로 사건을 맡기는 계약이나 비밀 유지 계약이 생기지는 않아요.</p>
-            {sampleSite ? <p className="mb-5 bg-primary-surface px-5 py-4 text-body text-primary-ink">지금은 신청이 실제로 접수되지 않아요. 적은 내용은 이 브라우저에만 남아요.</p> : null}
+            <p className="mb-5 text-body leading-relaxed text-soft-foreground">상담을 신청해도 예약이 확정되거나 사건 위임계약 또는 비밀유지계약이 체결되지는 않습니다.</p>
+            {sampleSite ? <p className="mb-5 bg-primary-surface px-5 py-4 text-body text-primary-ink">견본 신청서는 사무소에 전송하지 않습니다.</p> : null}
             {consult.error ? <p role="alert" className="mb-4 text-body font-medium text-destructive-strong">{consult.error}</p> : null}
             <Button type="submit" disabled={consult.sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
-              {consult.sending ? '보내는 중…' : '신청 보내기'}
+              {consult.sending ? '처리 중…' : sampleSite ? '견본 신청 결과 보기' : '상담 신청서 제출'}
             </Button>
           </div>
         </form>
@@ -154,7 +163,7 @@ export default function Consult() {
             ) : firm.info.data ? (
               <figure>
                 <Photo image={firm.info.data.welcome.image} alt="" sizes="480px" className="aspect-[4/5] w-full object-[62%_50%]" />
-                <figcaption className="mt-5 text-body leading-relaxed text-soft-foreground">어느 분야인지 몰라도 괜찮아요. 읽어 보고 맞는 변호사가 연락드릴게요.</figcaption>
+                <figcaption className="mt-5 text-body leading-relaxed text-soft-foreground">상담 분야를 정하기 어렵다면 ‘잘 모르겠어요’를 선택해 주세요.</figcaption>
               </figure>
             ) : null}
           </div>

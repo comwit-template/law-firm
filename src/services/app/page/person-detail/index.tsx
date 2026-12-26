@@ -29,7 +29,7 @@ export default function PersonDetail() {
           <p className="mt-7 font-serif text-[1.5rem] leading-[1.55] font-medium tracking-[-0.025em] text-pretty text-primary sm:text-[1.75rem]">{person.line}</p>
           <p className="mt-6 text-body leading-[1.85] text-pretty whitespace-pre-line text-soft-foreground">{person.intro}</p>
 
-          <h2 className="mt-12 border-b border-foreground pb-3 text-title-md">맡는 일</h2>
+          <h2 className="mt-12 border-b border-foreground pb-3 text-title-md">담당 업무</h2>
           <ul className="divide-y divide-border border-b border-border">
             {mine.map((practice) => (
               <li key={practice.id}>
@@ -53,7 +53,7 @@ export default function PersonDetail() {
             <dl className="mt-10 border-t border-border text-body">
               {person.days.length ? (
                 <div className="flex gap-6 border-b border-border py-4">
-                  <dt className="w-24 shrink-0 text-soft-foreground">상담하는 날</dt>
+                  <dt className="w-24 shrink-0 text-soft-foreground">상담 요일</dt>
                   <dd>{person.days.join(' · ')}</dd>
                 </div>
               ) : null}
@@ -70,7 +70,7 @@ export default function PersonDetail() {
           </Button>
         </div>
       </div>
-      <RelatedColumns key={person.id} title={`${person.name} ${person.role}가 쓴 글`} authorId={person.id} limit={5} />
+      <RelatedColumns key={person.id} title={`${person.name} ${person.role}의 칼럼`} authorId={person.id} limit={5} />
     </article>
   )
 }

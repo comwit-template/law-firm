@@ -9,7 +9,7 @@ import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { container } from '@/services/app/_components'
-import { menu } from './menu'
+import { menu, consultHref } from './menu'
 
 export function Header({ firm }: { firm: Firm }) {
   const pathname = usePathname()
@@ -45,7 +45,7 @@ export function Header({ firm }: { firm: Firm }) {
           </a>
         </Button>
         <Button asChild className="ml-3 hidden h-11 px-5 text-body lg:inline-flex">
-          <Link href="/consult">상담 신청</Link>
+          <Link href={consultHref(pathname)}>상담 신청</Link>
         </Button>
       </div>
     </header>

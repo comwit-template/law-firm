@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 export function Missing({ href, label }: { href: string; label: string }) {
   return (
     <section className={cn(container, 'py-28')}>
-      <h1 className={sectionTitle}>찾는 내용이 없어요</h1>
+      <h1 className={sectionTitle}>요청하신 내용을 찾을 수 없습니다.</h1>
       <Button asChild className={cn(bigButton, 'mt-8')}>
         <Link href={href}>{label}</Link>
       </Button>

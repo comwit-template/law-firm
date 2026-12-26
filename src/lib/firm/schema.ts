@@ -69,7 +69,7 @@ export const personSchema = z
   .refine((value) => !value.specialtyOn || value.specialty, { path: ["specialty"], message: "등록한 분야 이름을 적어 주세요." });
 
 /** 칼럼 끝에 늘 붙는 안내 */
-export const COLUMN_NOTE = "일반적인 절차를 소개한 글이며 법률 자문이 아니에요. 사정에 따라 답이 달라질 수 있어요.";
+export const COLUMN_NOTE = "일반적인 절차를 소개하는 글로, 개별 사건에 대한 법률 자문을 대신할 수 없습니다.";
 export const COLUMN_CATEGORIES = ["법률 칼럼", "소식"] as const;
 export const columnSchema = z.object({
   title: text(60, "제목"),
@@ -102,7 +102,7 @@ export const firmSchema = z.object({
     mapUrl: link,
     guides: z.array(z.object({ title: text(20, "제목"), text: text(200, "내용") })).max(8),
   }),
-  /** 수임 안내. 금액을 비우면 '사건을 보고 계약서에 적어 드려요' 로 보인다. */
+  /** 수임 안내. 금액을 비우면 '위임계약서에 명시합니다.' 로 보인다. */
   fees: z
     .object({
       lead: optional(200),
@@ -148,13 +148,13 @@ export const consultSchema = z
     story: z
       .string()
       .trim()
-      .min(10, "어떤 일인지 한두 문장만 적어 주세요.")
-      .max(500, "500자까지 쓸 수 있어요. 자세한 이야기는 만나서 들을게요.")
-      .refine((value) => !residentNumber.test(value), "주민등록번호처럼 보이는 숫자가 있어요. 지우고 보내 주세요."),
-    name: text(20, "이름"),
+      .min(10, "상담 내용을 10자 이상 입력해 주세요.")
+      .max(500, "상담 내용을 500자 이내로 줄여 주세요.")
+      .refine((value) => !residentNumber.test(value), "주민등록번호 형식의 숫자를 삭제해 주세요."),
+    name: z.string().trim().min(1, "이름을 입력해 주세요.").max(20, "이름은 20자까지 입력할 수 있습니다."),
     method: z.enum(CONTACT_METHODS),
-    contact: text(80, "연락처"),
-    times: z.array(z.enum(CONTACT_TIMES)).min(1, "연락받기 좋은 때를 골라 주세요."),
+    contact: z.string().trim().min(1, "연락처를 입력해 주세요.").max(80, "연락처는 80자까지 입력할 수 있습니다."),
+    times: z.array(z.enum(CONTACT_TIMES)).min(1, "연락 희망 시간대를 하나 이상 선택해 주세요."),
     privacyConsent: z.literal(true, "개인정보 수집·이용에 동의해 주세요."),
   })
   .superRefine((value, context) => {

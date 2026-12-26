@@ -1,3 +1,8 @@
+export function consultHref(pathname: string) {
+  const practiceId = /^\/practice\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1]
+  return practiceId ? `/consult?practice=${practiceId}` : '/consult'
+}
+
 export const menu = [
   { href: '/practice', label: '업무분야' },
   { href: '/people', label: '구성원' },

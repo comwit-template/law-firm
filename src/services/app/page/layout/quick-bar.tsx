@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FileTextIcon, FolderIcon, PencilIcon, SearchIcon, UsersIcon } from '@comwit/ui/icons'
 import { cn } from '@/lib/utils'
+import { consultHref } from './menu'
 
 const items = [
   { href: '/practice', label: '업무분야', icon: FolderIcon },
@@ -27,7 +28,7 @@ export function QuickBar() {
             return (
               <li key={href}>
                 <Link
-                  href={href}
+                  href={href === '/consult' ? consultHref(pathname) : href}
                   aria-current={current ? 'page' : undefined}
                   className={cn('flex h-16 flex-col items-center justify-center gap-1 text-caption font-semibold', current ? 'text-primary' : 'text-muted-foreground', href === '/consult' && 'bg-primary text-primary-foreground')}
                 >

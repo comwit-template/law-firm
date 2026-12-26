@@ -17,8 +17,8 @@ function PracticeForm({ value, set, errors }: FormProps<'practice'>) {
       <RowsEditor label="상황" noun="상황" rows={value.situations} blank={() => ({ text: '', answer: '' })} onChange={(situations) => set({ situations })}>
         {(row, change) => (
           <>
-            <TextInput label="방문자가 하는 말" value={row.text} onChange={(text) => change({ text })} />
-            <TextInput label="맡을 변호사의 첫마디" multiline value={row.answer} onChange={(answer) => change({ answer })} />
+            <TextInput label="의뢰인 질문" value={row.text} onChange={(text) => change({ text })} />
+            <TextInput label="상담 시 확인할 사항" multiline value={row.answer} onChange={(answer) => change({ answer })} />
           </>
         )}
       </RowsEditor>
@@ -27,7 +27,7 @@ function PracticeForm({ value, set, errors }: FormProps<'practice'>) {
         <Checkbox checked={value.onHome} onCheckedChange={(onHome) => set({ onHome })} />
         첫 번째 상황을 첫 화면에 보이기
       </Label>
-      <LinesEditor label="다루는 일" noun="일" lines={value.works} onChange={(works) => set({ works })} />
+      <LinesEditor label="주요 업무" noun="일" lines={value.works} onChange={(works) => set({ works })} />
       <Problem>{errors.works}</Problem>
       <RowsEditor label="진행 순서" noun="단계" rows={value.steps} blank={() => ({ title: '', text: '' })} onChange={(steps) => set({ steps })}>
         {(row, change) => (

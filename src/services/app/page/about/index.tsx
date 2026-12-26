@@ -9,7 +9,7 @@ import { useFirm } from '@/services/app/state/firm'
 
 const gap = 'pt-16 sm:pt-28'
 
-/** 사무소 사진과 일하는 방식, 사람들, 등록 정보. 설립 연도나 수상, 처리 건수는 두지 않는다. */
+/** 사무소 사진과 사건 처리 원칙, 사람들, 등록 정보. 설립 연도나 수상, 처리 건수는 두지 않는다. */
 export default function About() {
   const firm = useFirm((state) => ({ info: state.info.suspend(), directory: state.directory.suspend() }))
   if (!firm.info.data) return null
@@ -19,7 +19,7 @@ export default function About() {
   const facts = [
     ['이름', name],
     ['주사무소', location.address],
-    ['여는 시간', contact.hours],
+    ['업무 시간', contact.hours],
     ['전화', contact.phone],
     ['이메일', contact.email],
     ['광고책임변호사', contact.adLawyer],
@@ -38,7 +38,7 @@ export default function About() {
 
       {about.ways.length ? (
         <section className={cn(container, gap, 'grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]')}>
-          <h2 className={sectionTitle}>일하는 방식</h2>
+          <h2 className={sectionTitle}>사건 처리 원칙</h2>
           <ol className="border-t border-foreground">
             {about.ways.map((way, index) => (
               <li key={index} className="grid gap-x-10 gap-y-2 border-b border-border py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:py-7">

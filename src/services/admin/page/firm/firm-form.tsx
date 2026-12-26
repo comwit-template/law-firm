@@ -52,7 +52,7 @@ export function FirmForm({ initial, saving, onSave }: { initial: Firm; saving: b
         </RowsEditor>
       </AdminSection>
 
-      <AdminSection title="수임 안내" description="금액을 비우면 ‘사건을 보고 계약서에 적어 드려요’로 보여요. 무료, 할인, 환불을 내세우는 말은 광고 규정에 걸릴 수 있어요.">
+      <AdminSection title="수임 안내" description="금액을 비우면 ‘위임계약서에 명시합니다.’라고 표시합니다. 무료, 할인, 환불을 내세우는 말은 광고 규정에 걸릴 수 있어요.">
         <TextInput label="첫 문장" multiline value={firm.fees.lead} onChange={(lead) => set('fees', { lead })} />
         <RowsEditor label="비용의 종류" noun="비용" rows={firm.fees.items} blank={() => ({ name: '', text: '', amount: '' })} onChange={(items) => set('fees', { items })}>
           {(item, change) => (

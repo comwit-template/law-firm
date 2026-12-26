@@ -20,7 +20,7 @@ const _create: ConsultAPI['create'] = (input) =>
       consultRepository.countSince(since),
     ])
     if (same >= PER_CONTACT || all >= PER_SITE)
-      throw new ActionError('지금은 신청을 더 받을 수 없어요. 전화로 말씀해 주세요.')
+      throw new ActionError('현재 온라인 접수 한도를 초과했습니다. 전화로 문의해 주세요.')
     await consultRepository.create(parsed)
   })
 

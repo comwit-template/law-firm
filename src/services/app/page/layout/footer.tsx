@@ -3,10 +3,12 @@ import type { Firm } from '@/lib/firm'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, textLink } from '@/services/app/_components'
-import { menu } from './menu'
+import { usePathname } from 'next/navigation'
+import { menu, consultHref } from './menu'
 
 /** 광고책임변호사의 이름은 모든 화면에 나와야 하므로 여기에 둔다(변호사 광고에 관한 규정 제3조 제2항). */
 export function Footer({ firm }: { firm: Firm }) {
+  const pathname = usePathname()
   const { contact, location } = firm
   return (
     <footer className="mt-auto bg-secondary">
@@ -24,7 +26,7 @@ export function Footer({ firm }: { firm: Firm }) {
             </address>
           </div>
           <nav aria-label="아래 메뉴" className="flex flex-wrap content-start gap-x-7">
-            {[...menu, { href: '/consult', label: '상담 신청' }].map((item) => (
+            {[...menu, { href: consultHref(pathname), label: '상담 신청' }].map((item) => (
               <Link key={item.href} href={item.href} className={textLink}>{item.label}</Link>
             ))}
           </nav>
@@ -34,7 +36,7 @@ export function Footer({ firm }: { firm: Firm }) {
           <p>
             {[contact.registration && `사업자등록번호 ${contact.registration}`, contact.adLawyer && `광고책임변호사 ${contact.adLawyer}`].filter(Boolean).join(' · ')}
           </p>
-          {sampleSite ? <p>화면에 나오는 사무소와 사람, 연락처, 글은 모두 가상이고 사진은 AI로 만들었어요.</p> : null}
+          {sampleSite ? <p>사무소와 구성원, 연락처, 글은 모두 견본이며 사진은 AI로 만들었습니다.</p> : null}
         </div>
       </div>
     </footer>

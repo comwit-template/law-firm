@@ -43,7 +43,7 @@ export default function Search() {
         <Input
           type="search"
           autoFocus
-          aria-label="찾을 말"
+          aria-label="검색어"
           value={typed}
           onChange={(event) => type(event.target.value)}
           placeholder="보증금, 월급, 서이든"
@@ -59,7 +59,7 @@ export default function Search() {
       <div className="mt-10 space-y-14" aria-live="polite">
         {!word ? (
           <section>
-            <h2 className={heading}>이런 일로 많이 찾아요</h2>
+            <h2 className={heading}>상황별 업무분야</h2>
             <ul className="mt-3 grid gap-x-14 border-t border-border md:grid-cols-2">
               {directory.practices.map((practice) => (
                 <li key={practice.id} className="border-b border-border">
@@ -110,7 +110,7 @@ export default function Search() {
         ) : null}
         {empty ? (
           <p className="text-title-md leading-relaxed font-normal text-soft-foreground">
-            ‘{word}’(으)로 찾은 것이 없어요. 짧은 낱말로 다시 찾거나 <Link href="/consult" className="font-semibold text-primary underline underline-offset-4">상담 신청</Link>에 상황을 적어 주세요.
+            ‘{word}’ 검색 결과가 없습니다. 다른 검색어를 입력하거나 <Link href="/consult" className="font-semibold text-primary underline underline-offset-4">상담 신청</Link>에서 문의 내용을 작성해 주세요.
           </p>
         ) : null}
       </div>

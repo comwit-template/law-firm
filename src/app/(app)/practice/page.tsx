@@ -6,7 +6,7 @@ import Practices from "@/services/app/page/practices"
 
 export const metadata: Metadata = buildMetadata({
   title: "업무분야",
-  description: "겪고 있는 일이나 분야 이름으로 찾아보세요. 진행 순서와 준비할 자료를 알려 드려요.",
+  description: "상황이나 업무분야별로 진행 절차와 상담에 필요한 자료를 안내합니다.",
   path: "/practice",
 })
 

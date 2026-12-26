@@ -10,14 +10,14 @@ import { sectionTitle } from '@/services/app/_components'
 export function Materials({ items }: { items: string[] }) {
   const [packed, setPacked] = useState<string[]>([])
   return (
-    <div className="self-start bg-card px-6 py-8 shadow-card sm:px-9 sm:py-10">
+    <div className="self-start bg-card px-5 py-5 shadow-card sm:px-9 sm:py-10">
       <h2 className={sectionTitle}>준비할 자료</h2>
-      <ul className="mt-5 divide-y divide-border">
+      <ul className="mt-3 divide-y divide-border">
         {items.map((item) => {
           const done = packed.includes(item)
           return (
             <li key={item}>
-              <Label className="flex min-h-14 cursor-pointer items-center gap-3.5 py-3 text-body font-normal">
+              <Label className="flex min-h-12 cursor-pointer items-center gap-3 py-2 text-body font-normal">
                 <Checkbox checked={done} onCheckedChange={(on) => setPacked(on ? [...packed, item] : packed.filter((other) => other !== item))} className="size-6" />
                 <span className={cn(done && 'text-muted-foreground line-through')}>{item}</span>
               </Label>
@@ -25,7 +25,7 @@ export function Materials({ items }: { items: string[] }) {
           )
         })}
       </ul>
-      <p className="mt-5 text-label leading-relaxed text-soft-foreground">없는 것은 비워 두고 오셔도 돼요. 찾는 방법을 알려 드릴게요.</p>
+      <p className="mt-3 text-label leading-relaxed text-soft-foreground">보유한 자료만 가져오셔도 됩니다. 부족한 자료는 상담 시 준비 방법을 안내합니다.</p>
     </div>
   )
 }

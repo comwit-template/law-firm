@@ -19,7 +19,7 @@ export const sendActions = action<ConsultActions>(({ state }) => {
         await api.create(input)
         this.model.sent = true
       } catch (error) {
-        this.model.error = error instanceof Error ? error.message : '보내지 못했어요. 잠시 후 다시 시도해 주세요.'
+        this.model.error = error instanceof Error ? error.message : '신청서를 전송하지 못했습니다. 입력한 내용은 그대로 두고 잠시 후 다시 시도해 주세요.'
       } finally {
         this.model.sending = false
       }

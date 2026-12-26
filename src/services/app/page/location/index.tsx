@@ -27,7 +27,7 @@ export default function Location() {
         </div>
         <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
           <dl>
-            {[...(contact.hours ? [{ title: '여는 시간', text: contact.hours }] : []), ...location.guides].map((guide, index) => (
+            {[...(contact.hours ? [{ title: '업무 시간', text: contact.hours }] : []), ...location.guides].map((guide, index) => (
               <div key={index} className="grid gap-x-6 gap-y-1 border-t border-border py-5 first:border-foreground sm:grid-cols-[9.5rem_minmax(0,1fr)]">
                 <dt className="font-serif text-title-md font-medium text-primary">{guide.title}</dt>
                 <dd className="text-body leading-relaxed text-pretty text-soft-foreground">{guide.text}</dd>

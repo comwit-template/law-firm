@@ -12,7 +12,7 @@ export function FeeSection({ fees }: { fees: Firm['fees'] }) {
   return (
     <section className={cn(container, 'pb-16 sm:pb-28')}>
       <div className="flex items-end justify-between gap-6">
-        <h2 className={sectionTitle}>비용은 이렇게 정해요</h2>
+        <h2 className={sectionTitle}>수임료 산정 절차</h2>
         <Link href="/fees" className={cn(textLink, 'shrink-0')}>
           수임 안내 <ArrowRightIcon className="size-4" />
         </Link>
