@@ -29,12 +29,12 @@ export const practiceSchema = z.object({
   title: text(20, "분야 이름"),
   summary: text(80, "한 줄 소개"),
   image: imageSchema,
-  /** 첫 번째 상황이 첫 화면에 나온다. */
+  /** 업무분야별 문의 유형과 검토 사항. */
   situations: z
     .array(z.object({ text: text(30, "상황"), answer: text(80, "먼저 할 일") }))
     .min(1, "상황을 하나 이상 적어 주세요.")
     .max(6, "상황은 6개까지 적을 수 있어요."),
-  /** 첫 화면에 이 분야의 첫 상황을 보일지 */
+  /** 첫 화면에 이 분야를 보일지 */
   onHome: z.boolean(),
   works: z.array(text(40, "다루는 일")).min(1, "다루는 일을 적어 주세요.").max(12),
   steps: z.array(z.object({ title: text(20, "단계"), text: text(140, "설명") })).max(8),
@@ -47,8 +47,8 @@ export const personSchema = z
   .object({
     name: text(20, "이름"),
     role: text(20, "직함"),
-    /** 얼굴 옆에 놓는 한마디 */
-    line: text(60, "한마디"),
+    /** 주요 담당 업무 요약 */
+    line: text(60, "주요 담당 업무"),
     intro: text(600, "소개"),
     /** 첫 번째가 주로 맡는 분야다. */
     practiceIds: z.array(recordId).min(1, "맡는 분야를 골라 주세요.").max(9),
@@ -61,7 +61,7 @@ export const personSchema = z
     /** 상담하는 요일. 비우면 화면에 나오지 않는다. */
     days: z.array(z.enum(CONSULT_DAYS)).default([]),
     portrait: imageSchema,
-    /** 상담 자리에 앉은 큰 사진. 첫 화면과 구성원 상세에 쓴다. */
+    /** 상담 자리에 앉은 큰 사진. 구성원 상세에 쓴다. */
     scene: imageSchema,
     /** 앉은 사진을 자를 자리(0 맨 위, 100 맨 아래). 여러 사람의 눈높이를 맞출 때 쓴다. */
     sceneY: z.number().int().min(0).max(100).default(20),
@@ -89,7 +89,7 @@ export const columnSchema = z.object({
 
 export const firmSchema = z.object({
   name: text(30, "사무소 이름"),
-  welcome: z.object({ question: text(30, "첫 질문"), image: imageSchema }),
+  welcome: z.object({ question: text(30, "대표 문구"), image: imageSchema }),
   visit: z.object({
     title: text(40, "제목"),
     image: imageSchema,
@@ -145,6 +145,7 @@ export const consultSchema = z
   .object({
     /** 빈 글자는 '잘 모르겠어요' */
     practiceId: z.union([z.literal(""), recordId]),
+    lawyerId: z.union([z.literal(""), recordId]).optional(),
     story: z
       .string()
       .trim()

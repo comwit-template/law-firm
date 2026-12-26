@@ -2,8 +2,8 @@
 
 import { consultSchema } from '@/lib/firm'
 import { ActionError, createAction } from '@/lib/utils'
-import { firmAction } from '@/server/firm'
-import { consultRepository } from '@/server/repository'
+import { firmAction, presentDirectory } from '@/server/firm'
+import { consultRepository, entryRepository } from '@/server/repository'
 import type { ConsultAPI } from '../types'
 
 const HOUR = 60 * 60 * 1000
@@ -21,7 +21,15 @@ const _create: ConsultAPI['create'] = (input) =>
     ])
     if (same >= PER_CONTACT || all >= PER_SITE)
       throw new ActionError('현재 온라인 접수 한도를 초과했습니다. 전화로 문의해 주세요.')
-    await consultRepository.create(parsed)
+    let lawyerName = ''
+    if (parsed.lawyerId) {
+      const { practices, people } = presentDirectory(await entryRepository.findEvery())
+      const person = people.find(({ id }) => id === parsed.lawyerId)
+      if (!person?.practiceIds.includes(parsed.practiceId) || !practices.some(({ id }) => id === parsed.practiceId))
+        throw new ActionError('희망 변호사의 담당 분야가 바뀌었습니다. 변호사를 다시 선택하거나 지정 없이 신청해 주세요.')
+      lawyerName = person.name
+    }
+    await consultRepository.create(parsed, lawyerName)
   })
 
 export const create = createAction(_create)

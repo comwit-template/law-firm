@@ -8,8 +8,8 @@ import { PageTitle, Photo, container } from '@/services/app/_components'
 import { useFirm } from '@/services/app/state/firm'
 
 const VIEWS = [
-  { value: 'situation', label: '상황으로 찾기' },
-  { value: 'field', label: '분야로 찾기' },
+  { value: 'situation', label: '문의 유형별' },
+  { value: 'field', label: '업무분야별' },
 ] as const
 
 export default function Practices() {

@@ -33,9 +33,9 @@ export function FirmForm({ initial, saving, onSave }: { initial: Firm; saving: b
 
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
-      <AdminSection title="첫 화면" description="상황 문장과 얼굴은 업무분야와 구성원에서 가져와요.">
+      <AdminSection title="첫 화면" description="담당 변호사가 있는 분야만 첫 화면에 표시합니다.">
         <TextInput label="사무소 이름" value={firm.name} onChange={(name) => set('name', name)} />
-        <TextInput label="첫 질문" value={firm.welcome.question} onChange={(question) => set('welcome', { question })} />
+        <TextInput label="대표 문구" multiline value={firm.welcome.question} onChange={(question) => set('welcome', { question })} />
         <ImageField label="회의실 사진" image={firm.welcome.image} onChange={(image) => image && set('welcome', { image })} />
       </AdminSection>
 

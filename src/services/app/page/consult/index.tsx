@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { CONTACT_METHODS, CONTACT_TIMES, consultSchema, peopleFor, type ConsultInput } from '@/lib/firm'
+import { CONTACT_METHODS, CONTACT_TIMES, consultSchema, peopleFor, inquiryContext, type ConsultInput } from '@/lib/firm'
 import { Button } from '@/lib/components/ui/button'
 import { Checkbox } from '@/lib/components/ui/checkbox'
 import { Chip } from '@/lib/components/ui/chip'
@@ -19,7 +19,7 @@ import { useFirm } from '@/services/app/state/firm'
 import { Sent } from './sent'
 
 type Draft = Omit<ConsultInput, 'privacyConsent'> & { privacyConsent: boolean }
-const blank = (practiceId: string): Draft => ({ practiceId, story: '', name: '', method: '전화', contact: '', times: [], privacyConsent: false })
+const blank = (practiceId: string, lawyerId = ''): Draft => ({ practiceId, lawyerId, story: '', name: '', method: '전화', contact: '', times: [], privacyConsent: false })
 
 function Pick({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -41,19 +41,27 @@ export default function Consult() {
   const firm = useFirm((state) => ({ info: state.info.suspend(), directory: state.directory.suspend() }))
   const consult = useConsult((state) => ({ sending: state.sending, error: state.error, sent: state.sent, actions: state.actions }))
   const { practices, people } = firm.directory.data
-  const asked = params.get('practice') ?? ''
-  const [draft, setDraft] = useState(() => blank(practices.some(({ id }) => id === asked) ? asked : ''))
+  const [draft, setDraft] = useState(() => {
+    const { practice, lawyer } = inquiryContext(firm.directory.data, '/consult', params)
+    return blank(practice?.id ?? '', lawyer?.id)
+  })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const set = (change: Partial<Draft>) => {
     setDraft((now) => ({ ...now, ...change }))
     setErrors((now) => Object.fromEntries(Object.entries(now).filter(([key]) => !(key in change))))
   }
-  const [person] = peopleFor(people, draft.practiceId)
+  const team = peopleFor(people, draft.practiceId)
+  const person = team.find(({ id }) => id === draft.lawyerId)
+  const field = practices.find(({ id }) => id === draft.practiceId)
+  const fee = firm.info.data?.fees.items.find(({ name }) => name === '상담료')
+  function choosePractice(practiceId: string) {
+    set({ practiceId, lawyerId: person?.practiceIds.includes(practiceId) ? person.id : '' })
+  }
 
   if (consult.sent)
     return (
       <Sent
-        practiceId={draft.practiceId}
+        practice={field} lawyer={person}
         onAgain={() => {
           consult.actions.reset()
           setDraft(blank(draft.practiceId))
@@ -86,14 +94,29 @@ export default function Consult() {
         <form onSubmit={submit} noValidate className="space-y-10">
           <Pick label="상담 분야">
             {practices.map(({ id, title }) => (
-              <Choice key={id} on={draft.practiceId === id} onClick={() => set({ practiceId: id })}>{title}</Choice>
+              <Choice key={id} on={draft.practiceId === id} onClick={() => choosePractice(id)}>{title}</Choice>
             ))}
-            <Choice on={draft.practiceId === ''} onClick={() => set({ practiceId: '' })}>잘 모르겠어요</Choice>
+            <Choice on={draft.practiceId === ''} onClick={() => choosePractice('')}>분야 미정</Choice>
           </Pick>
+
+          {team.length ? (
+            <div className="space-y-3">
+              <Pick label="희망 변호사 (선택)">
+                {team.map((item) => (
+                  <Choice key={item.id} on={person?.id === item.id} onClick={() => set({ lawyerId: item.id })}>{item.name} 변호사</Choice>
+                ))}
+                <Choice on={!person} onClick={() => set({ lawyerId: '' })}>지정 안 함</Choice>
+              </Pick>
+              <p className="text-label leading-relaxed text-soft-foreground" aria-live="polite">
+                {person?.days.length ? <span className="block">{person.name} 변호사 상담 요일 · {person.days.join(' · ')}</span> : null}
+                담당 가능 여부는 일정 조율 시 안내합니다.
+              </p>
+            </div>
+          ) : null}
 
           <div>
             <TextField label="상담 내용" required error={errors.story}>
-              <Textarea value={draft.story} onChange={(event) => set({ story: event.target.value })} maxLength={500} placeholder="계약이 두 달 전에 끝났는데 보증금을 받지 못했어요." className="min-h-40 bg-card px-4 py-3.5 text-body leading-relaxed" />
+              <Textarea value={draft.story} onChange={(event) => set({ story: event.target.value })} maxLength={500} placeholder="사건 경위와 문의 사항을 간단히 적어 주세요." className="min-h-40 bg-card px-4 py-3.5 text-body leading-relaxed" />
             </TextField>
             <p className="mt-3 border-l-2 border-primary pl-3.5 text-label leading-relaxed text-soft-foreground">
               10~500자로 작성해 주세요. 상대방 이름, 주민등록번호, 계좌번호는 입력하지 마세요.
@@ -136,13 +159,14 @@ export default function Consult() {
             </Label>
             {!sampleSite ? (
               <p className="mt-2 pl-9 text-label leading-relaxed text-soft-foreground">
-                이름, 연락처, 상담 내용과 연락 희망 조건을 상담 연락에만 사용하고 1년 후 삭제합니다. 동의를 거부하시면 온라인 신청이 제한되며 전화로 문의하실 수 있습니다.
+                이름, 연락처, 상담 분야와 내용, 희망 변호사와 연락 희망 조건을 상담 연락에만 사용하고 1년 후 삭제합니다. 동의를 거부하시면 온라인 신청이 제한되며 전화로 문의하실 수 있습니다.
               </p>
             ) : null}
             {errors.privacyConsent ? <p role="alert" className="mt-1.5 pl-9 text-label font-medium text-destructive-strong">{errors.privacyConsent}</p> : null}
           </div>
 
           <div>
+            {fee ? <p className="mb-3 text-body leading-relaxed"><strong>{fee.name}</strong> · {fee.amount || fee.text}</p> : null}
             <p className="mb-5 text-body leading-relaxed text-soft-foreground">상담을 신청해도 예약이 확정되거나 사건 위임계약 또는 비밀유지계약이 체결되지는 않습니다.</p>
             {consult.error ? <p role="alert" className="mb-4 text-body font-medium text-destructive-strong">{consult.error}</p> : null}
             <Button type="submit" disabled={consult.sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
@@ -154,18 +178,24 @@ export default function Consult() {
         <aside className="max-lg:hidden">
           <div className="sticky top-28">
             {person ? (
-              <figure key={person.id} className="animate-in fade-in duration-slow">
-                <Photo image={person.scene} alt="" sizes="480px" className="aspect-[4/5] w-full object-[50%_30%]" />
-                <figcaption className="mt-5">
-                  <span className="block font-serif text-title-lg leading-[1.6] font-medium tracking-[-0.02em]">{person.line}</span>
-                  <span className="mt-2 block text-label text-soft-foreground">{person.name} {person.role}</span>
+              <figure className="mb-7 flex items-center gap-5">
+                <Photo image={person.portrait} alt="" sizes="100px" className="aspect-[4/5] w-24 object-[50%_22%]" />
+                <figcaption>
+                  <p className="text-label text-brass">희망 변호사</p>
+                  <p className="mt-1 font-serif text-title-lg font-medium">{person.name} {person.role}</p>
+                  <p className="mt-2 text-label text-soft-foreground">{person.practiceIds[0] === field?.id ? person.line : field?.title}</p>
                 </figcaption>
               </figure>
-            ) : firm.info.data ? (
-              <figure>
-                <Photo image={firm.info.data.welcome.image} alt="" sizes="480px" className="aspect-[4/5] w-full object-[62%_50%]" />
-              </figure>
             ) : null}
+            {field?.materials.length ? (
+              <div className="border-t border-foreground pt-5">
+                <h2 className="font-serif text-title-lg font-medium">{field.title} 준비 자료</h2>
+                <ul className="mt-4 divide-y divide-border">
+                  {field.materials.map((item) => <li key={item} className="py-3 text-body text-soft-foreground">{item}</li>)}
+                </ul>
+              </div>
+            ) : null}
+            {fee ? <p className="mt-5 border-t border-border pt-5 text-body leading-relaxed"><strong>{fee.name}</strong> · {fee.text} {fee.amount}</p> : null}
           </div>
         </aside>
       </div>

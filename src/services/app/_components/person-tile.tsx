@@ -1,14 +1,14 @@
 import Link from 'next/link'
-import type { Person, Practice } from '@/lib/firm'
+import { inquiryPath, type Person, type Practice } from '@/lib/firm'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Found } from './found'
 import { Photo } from './photo'
 
 /** 얼굴, 이름, 맡는 분야. 모든 얼굴을 같은 높이에 맞춘다. */
-export function PersonTile({ person, practices, sizes, word = '', className }: { person: Person; practices: Practice[]; sizes: string; word?: string; className?: string }) {
+export function PersonTile({ person, practices, practiceId, sizes, word = '', className }: { person: Person; practiceId?: string; practices: Practice[]; sizes: string; word?: string; className?: string }) {
   return (
-    <Link href={`/people/${person.id}`} className={cn('group block', focusRing, className)}>
+    <Link href={inquiryPath('/people/' + person.id, practiceId)} className={cn('group block', focusRing, className)}>
       <span className="block overflow-hidden">
         <Photo image={person.portrait} alt="" sizes={sizes} className="aspect-[4/5] w-full object-[50%_22%] transition-transform duration-slower ease-out group-hover:scale-[1.025]" />
       </span>

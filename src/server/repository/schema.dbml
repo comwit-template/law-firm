@@ -44,6 +44,8 @@ Table columns { // 법률 칼럼과 소식
 Table consults { // 상담 신청. 관리자만 읽고, 지우면 줄이 사라진다
   id text [pk]
   practice_id text [not null] // 빈 글자는 '잘 모르겠어요'
+  lawyer_id text [not null] // 희망 변호사. 빈 값이면 미지정
+  lawyer_name text [not null] // 신청 시점의 이름
   story text [not null]
   name text [not null]
   method text [not null] // 전화 | 문자 | 이메일

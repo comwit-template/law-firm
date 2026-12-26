@@ -20,7 +20,7 @@ function PersonForm({ value, set, errors }: FormProps<'person'>) {
         <TextInput label="이름" required error={errors.name} value={value.name} onChange={(name) => set({ name })} />
         <TextInput label="직함" required error={errors.role} value={value.role} onChange={(role) => set({ role })} />
       </div>
-      <TextInput label="한마디" required error={errors.line} value={value.line} onChange={(line) => set({ line })} helperText="얼굴 옆에 크게 보여요. 처음 만났을 때 건네는 말이 좋아요." />
+      <TextInput label="주요 담당 업무" required error={errors.line} value={value.line} onChange={(line) => set({ line })} helperText="가장 먼저 선택한 분야에서 맡는 업무를 적어 주세요." />
       <TextInput label="소개" required multiline error={errors.intro} value={value.intro} onChange={(intro) => set({ intro })} />
       <div role="group" aria-label="맡는 분야" className="space-y-2">
         <p className="text-label font-semibold">맡는 분야</p>
@@ -34,7 +34,7 @@ function PersonForm({ value, set, errors }: FormProps<'person'>) {
             )
           })}
         </div>
-        <p className="text-caption text-muted-foreground">먼저 고른 분야를 주로 맡아요. 첫 화면에서 그 분야의 얼굴로 나와요.</p>
+        <p className="text-caption text-muted-foreground">첫 번째 분야의 변호사 목록에서 먼저 소개합니다.</p>
         {errors.practiceIds ? <p role="alert" className="text-caption text-destructive-strong">{errors.practiceIds}</p> : null}
       </div>
       <div className="flex flex-wrap gap-8">
@@ -74,12 +74,12 @@ function PersonForm({ value, set, errors }: FormProps<'person'>) {
   )
 }
 
-/** 첫 화면에서 여러 사람의 눈높이를 맞춘다. 실제로 잘리는 모습을 보면서 옮긴다. */
+/** 구성원 상세에서 여러 사람의 눈높이를 맞춘다. 실제로 잘리는 모습을 보면서 옮긴다. */
 function SceneHeight({ image, y, onChange }: { image: PersonInput['scene']; y: number; onChange(y: number): void }) {
   const move = (step: number) => onChange(Math.min(100, Math.max(0, y + step)))
   return (
-    <div role="group" aria-label="첫 화면에 보일 자리" className="space-y-2">
-      <p className="text-label font-semibold">첫 화면에 보일 자리</p>
+    <div role="group" aria-label="구성원 상세 사진 위치" className="space-y-2">
+      <p className="text-label font-semibold">구성원 상세 사진 위치</p>
       <div className="flex items-end gap-3">
         <img src={image.thumb ?? image.url} alt="" className="aspect-square w-40 object-cover" style={{ objectPosition: `50% ${y}%` }} />
         <Button type="button" variant="outline" className="h-11 bg-card" disabled={y === 0} onClick={() => move(-3)}>위로</Button>

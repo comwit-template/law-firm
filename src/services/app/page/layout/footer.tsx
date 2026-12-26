@@ -2,13 +2,12 @@ import Link from 'next/link'
 import type { Firm } from '@/lib/firm'
 import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { container, textLink } from '@/services/app/_components'
-import { usePathname } from 'next/navigation'
-import { menu, consultHref } from './menu'
+import { useInquiry, container, textLink } from '@/services/app/_components'
+import { menu } from './menu'
 
 /** 광고책임변호사의 이름은 모든 화면에 나와야 하므로 여기에 둔다(변호사 광고에 관한 규정 제3조 제2항). */
 export function Footer({ firm }: { firm: Firm }) {
-  const pathname = usePathname()
+  const { consultUrl, feesUrl } = useInquiry()
   const { contact, location } = firm
   return (
     <footer className="mt-auto bg-secondary">
@@ -26,8 +25,8 @@ export function Footer({ firm }: { firm: Firm }) {
             </address>
           </div>
           <nav aria-label="아래 메뉴" className="flex flex-wrap content-start gap-x-7">
-            {[...menu, { href: consultHref(pathname), label: '상담 신청' }].map((item) => (
-              <Link key={item.href} href={item.href} className={textLink}>{item.label}</Link>
+            {[...menu, { href: consultUrl, label: '상담 신청' }].map((item) => (
+              <Link key={item.href} href={item.href === '/fees' ? feesUrl : item.href} className={textLink}>{item.label}</Link>
             ))}
           </nav>
         </div>

@@ -4,16 +4,17 @@ import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import type { Firm } from '@/lib/firm'
 import { cn } from '@/lib/utils'
-import { container, sectionTitle, textLink } from '@/services/app/_components'
+import { container, sectionTitle, textLink, useInquiry } from '@/services/app/_components'
 
 /** 비용을 정하는 세 줄. 자세한 것은 수임 안내에 있다. */
 export function FeeSection({ fees }: { fees: Firm['fees'] }) {
+  const { feesUrl } = useInquiry()
   if (!fees.rules.length) return null
   return (
     <section className={cn(container, 'pb-16 sm:pb-28')}>
       <div className="flex items-end justify-between gap-6">
         <h2 className={sectionTitle}>수임료 산정 절차</h2>
-        <Link href="/fees" className={cn(textLink, 'shrink-0')}>
+        <Link href={feesUrl} className={cn(textLink, 'shrink-0')}>
           수임 안내 <ArrowRightIcon className="size-4" />
         </Link>
       </div>

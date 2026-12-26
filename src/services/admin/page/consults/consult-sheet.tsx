@@ -42,6 +42,10 @@ function ConsultDetail({ id, practiceName }: { id: string; practiceName(id: stri
             onValueChange={(status) => consult.actions.setStatus(item.id, status)}
             options={Object.entries(CONSULT_STATUSES).map(([value, label]) => ({ label, value: value as ConsultStatus }))}
           />
+          <dl className="flex gap-4 border-y border-border py-4 text-body">
+            <dt className="text-soft-foreground">희망 변호사</dt>
+            <dd className="font-semibold">{item.lawyerName || '미지정'}</dd>
+          </dl>
           <p className="text-title-md leading-[1.8] font-normal whitespace-pre-line">{item.story}</p>
           <div>
             <p className="text-label text-soft-foreground">{item.method} · {item.times.join(', ')}</p>

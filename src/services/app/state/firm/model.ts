@@ -30,6 +30,6 @@ export const firm = model<FirmState>({
     queryFn: ({ limit, ...filter }) => api.findColumns(filter, { page: 1, limit }),
   }),
 
-  practiceView: 'situation',
+  practiceView: 'field',
   peopleArg: { word: '', practiceId: '' },
 })

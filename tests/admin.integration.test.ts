@@ -134,3 +134,20 @@ it("동의가 없거나 주민등록번호가 있으면 저장하지 않고, 한
   await consult.create({ ...asked, contact: "010-0000-0001" });
   expect(await context.db!.select().from(consults)).toHaveLength(6);
 });
+
+it("신청 시점의 희망 변호사를 관리자 목록과 상세에 표시하고, 분야 불일치와 삭제된 구성원은 거절한다", async () => {
+  await adminContent.save("practice", null, practice);
+  const [area] = (await adminContent.findAll("practice", { search: "" }, all)).items;
+  await adminContent.save("person", null, { ...person, practiceIds: [area.id] });
+  const [member] = (await adminContent.findAll("person", { search: "" }, all)).items;
+  const request = { ...asked, practiceId: area.id, lawyerId: member.id };
+  await expect(consult.create({ ...request, practiceId: ID })).rejects.toThrow("희망 변호사");
+  await consult.create(request);
+  await adminContent.remove("person", member.id);
+  await expect(consult.create(request)).rejects.toThrow("희망 변호사");
+  const list = await adminConsult.findAll(null, all);
+  expect(list.total).toBe(1);
+  expect(list.items[0].lawyerName).toBe(member.name);
+  expect(await adminConsult.find(list.items[0].id)).toMatchObject({ practiceId: area.id, lawyerName: member.name });
+  expect(await context.db!.select().from(consults)).toMatchObject([{ lawyerId: member.id, lawyerName: member.name }]);
+});

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, within } from 'storybook/test'
 import { homeSituations } from '../../../src/lib/firm'
 import { sampleData } from '../../../src/lib/sample-firm'
 import Home from '../../../src/services/app/page/home'
@@ -16,19 +16,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '기본' }
-/** 상황을 차례로 모두 눌러 얼굴, 첫마디, 분야 링크가 함께 바뀌는지 본다. */
 export const Chosen: Story = {
-  name: '상황 고르기',
+  name: '업무분야별 변호사',
+  parameters: { nextjs: { navigation: { pathname: '/', query: { practice: situations[0].practice.id } } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    for (const { text, answer, person, practice } of situations) {
-      const situation = await canvas.findByRole('button', { name: text })
-      await userEvent.click(situation)
-      await expect(situation).toHaveAttribute('aria-pressed', 'true')
-      await expect(await canvas.findByAltText(`${person.name} ${person.role}`)).toBeInTheDocument()
-      // 넓은 화면은 사진 아래, 좁은 화면은 목록 안에 같은 답이 있다.
-      await expect(canvas.getAllByText(answer).length).toBeGreaterThan(0)
-      await expect(canvas.getAllByRole('link', { name: practice.title })[0]).toHaveAttribute('href', `/practice/${practice.id}`)
-    }
+    const { practice, person } = situations[0]
+    await expect(await canvas.findByRole('button', { name: practice.title })).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByRole('link', { name: '진행 절차와 준비 자료' })).toHaveAttribute('href', '/practice/' + practice.id)
+    await expect(canvasElement.querySelector('a[href="/people/' + person.id + '?practice=' + practice.id + '"]')).toBeInTheDocument()
   },
 }

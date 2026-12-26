@@ -77,6 +77,8 @@ export const consults = sqliteTable(
   {
     id: id(),
     practiceId: text("practice_id").notNull().default(""),
+    lawyerId: text("lawyer_id").notNull().default(""),
+    lawyerName: text("lawyer_name").notNull().default(""),
     story: text("story").notNull(),
     name: text("name").notNull(),
     method: text("method").notNull(),

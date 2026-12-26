@@ -1,15 +1,15 @@
 import Link from 'next/link'
-import { readingMinutes, type Column, type Person } from '@/lib/firm'
+import { inquiryPath, readingMinutes, type Column, type Person } from '@/lib/firm'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { Found } from './found'
 import { Photo } from './photo'
 
 /** 칼럼과 소식 한 줄. 글은 글로 보여 주고, 쓴 사람의 얼굴만 작게 둔다. */
-export function ColumnRow({ column, author, word = '' }: { column: Column; author?: Person; word?: string }) {
+export function ColumnRow({ column, author, lawyerId, word = '' }: { column: Column; lawyerId?: string; author?: Person; word?: string }) {
   return (
     <li>
-      <Link href={`/columns/${column.id}`} className={cn('group grid gap-x-10 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center', focusRing)}>
+      <Link href={inquiryPath('/columns/' + column.id, undefined, lawyerId)} className={cn('group grid gap-x-10 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center', focusRing)}>
         <span className="min-w-0">
           <span className="block font-serif text-title-lg leading-snug font-medium tracking-[-0.02em] text-pretty group-hover:text-primary">
             <Found text={column.title} word={word} />

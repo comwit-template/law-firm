@@ -47,12 +47,12 @@ export async function countSince(since: Date, contact?: string): Promise<number>
   return total
 }
 
-export async function create({ privacyConsent: _agreed, times, ...input }: ConsultInput): Promise<void> {
+export async function create({ privacyConsent: _agreed, times, ...input }: ConsultInput, lawyerName: string): Promise<void> {
   const db = await getDb()
   const now = new Date()
   await db
     .insert(consults)
-    .values({ id: uuid(), ...input, times: times.join(','), consentedAt: now, createdAt: now, updatedAt: now })
+    .values({ id: uuid(), ...input, lawyerName, times: times.join(','), consentedAt: now, createdAt: now, updatedAt: now })
 }
 
 export async function setStatus(id: string, status: ConsultStatus): Promise<void> {

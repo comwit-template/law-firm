@@ -46,7 +46,7 @@ export default function Search() {
           aria-label="검색어"
           value={typed}
           onChange={(event) => type(event.target.value)}
-          placeholder="보증금, 월급, 서이든"
+          placeholder="보증금, 임금, 서이든"
           className="h-20 rounded-none border-0 border-b-2 border-foreground bg-transparent pr-12 pl-11 font-serif text-[1.75rem] font-medium tracking-[-0.03em] focus-visible:border-primary focus-visible:ring-0 sm:h-24 sm:pl-14 sm:text-[2.5rem] [&::-webkit-search-cancel-button]:hidden"
         />
         {typed ? (
@@ -59,7 +59,7 @@ export default function Search() {
       <div className="mt-10 space-y-14" aria-live="polite">
         {!word ? (
           <section>
-            <h2 className={heading}>상황별 업무분야</h2>
+            <h2 className={heading}>문의 유형</h2>
             <ul className="mt-3 grid gap-x-14 border-t border-border md:grid-cols-2">
               {directory.practices.map((practice) => (
                 <li key={practice.id} className="border-b border-border">

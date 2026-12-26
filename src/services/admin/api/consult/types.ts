@@ -6,6 +6,7 @@ export type ConsultRowView = {
   id: string
   name: string
   practiceId: string
+  lawyerName: string
   preview: string
   status: ConsultStatus
   createdLabel: string

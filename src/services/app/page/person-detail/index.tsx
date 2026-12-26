@@ -1,15 +1,17 @@
 'use client'
 
 import Link from 'next/link'
-import { practicesOf } from '@/lib/firm'
+import { ArrowRightIcon } from '@comwit/ui/icons'
+import { inquiryPath, practicesOf } from '@/lib/firm'
 import { Button } from '@/lib/components/ui/button'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
-import { Missing, Photo, RelatedColumns, bigButton, useDetailId } from '@/services/app/_components'
+import { Missing, Photo, RelatedColumns, bigButton, container, sceneAt, textLink, useDetailId, useInquiry } from '@/services/app/_components'
 import { useFirm } from '@/services/app/state/firm'
 
 export default function PersonDetail() {
   const id = useDetailId()
+  const { practice, consultUrl, feesUrl } = useInquiry()
   const firm = useFirm((state) => ({ directory: state.directory.suspend() }))
   const { practices, people } = firm.directory.data
   const person = people.find((item) => item.id === id)
@@ -17,60 +19,51 @@ export default function PersonDetail() {
   const mine = practicesOf(practices, person)
 
   return (
-    <article className="pb-20 sm:pb-32">
-      <div className="grid lg:grid-cols-2">
-        <Photo image={person.scene} alt={`${person.name} ${person.role}`} sizes="(min-width: 1024px) 50vw, 100vw" eager className="aspect-square w-full object-[50%_24%] sm:aspect-[3/2] lg:sticky lg:top-20 lg:aspect-auto lg:h-[calc(100dvh-5rem)] lg:object-[50%_35%]" />
-        <div className="px-5 pt-9 sm:px-10 lg:max-w-[42rem] lg:py-20 lg:pl-16 xl:pl-20">
-          <h1 className="font-serif text-[2.5rem] leading-tight font-medium tracking-[-0.03em] sm:text-[3.5rem]">
-            {person.name}
-            <span className="ml-3 font-sans text-title-md font-normal tracking-normal text-soft-foreground">{person.role}</span>
-          </h1>
-          {person.specialtyOn ? <p className="mt-3 text-label font-semibold text-primary">대한변호사협회 등록 전문분야: {person.specialty}</p> : null}
-          <p className="mt-7 font-serif text-[1.5rem] leading-[1.55] font-medium tracking-[-0.025em] text-pretty text-primary sm:text-[1.75rem]">{person.line}</p>
-          <p className="mt-6 text-body leading-[1.85] text-pretty whitespace-pre-line text-soft-foreground">{person.intro}</p>
-
-          <h2 className="mt-12 border-b border-foreground pb-3 text-title-md">담당 업무</h2>
+    <article className="pb-20 sm:pb-28">
+      <div className="border-b border-border bg-secondary">
+        <div className={cn(container, 'grid grid-cols-[6rem_1fr] items-center gap-x-5 gap-y-5 py-8 sm:grid-cols-[30%_1fr] sm:gap-x-10 sm:py-14 lg:grid-cols-[24%_1fr] lg:gap-x-16')}>
+          <Photo image={person.scene} alt="" sizes="(min-width: 640px) 330px, 96px" eager style={sceneAt(person)} className="scene aspect-[4/5] w-full sm:row-span-2" />
+          <div className="sm:self-end">
+            <h1 className="font-serif text-[2rem] leading-tight font-medium tracking-[-0.03em] sm:text-[3rem]">
+              {person.name}
+              <span className="ml-2 inline-block font-sans text-label tracking-normal text-soft-foreground sm:ml-4 sm:text-title-md">{person.role}</span>
+            </h1>
+            {person.specialtyOn && person.specialty ? <p className="mt-3 text-label font-semibold text-primary">대한변호사협회 등록 전문분야 · {person.specialty}</p> : null}
+            <p className="mt-3 font-serif text-body font-medium text-primary sm:text-title-lg">{person.line}</p>
+          </div>
+          <div className="max-w-3xl max-sm:col-span-2 sm:self-start">
+            <p className="text-body leading-[1.8] text-pretty whitespace-pre-line text-soft-foreground">{person.intro}</p>
+            {person.career.length ? <p className="mt-4 text-label leading-relaxed"><strong>약력</strong>　{person.career.join(' · ')}</p> : null}
+            {person.days.length ? <p className="mt-4 text-label"><strong>상담 요일</strong>　{person.days.join(' · ')}</p> : null}
+            {person.email ? <a href={`mailto:${person.email}`} className="mt-3 inline-flex min-h-11 items-center break-all underline">{person.email}</a> : null}
+            {practice ? (
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Button asChild className={cn(bigButton, 'h-auto min-h-13 max-w-full px-4 py-3 whitespace-normal')}>
+                  <Link href={consultUrl}>{practice.title} · {person.name} 변호사 상담 신청</Link>
+                </Button>
+                <Link href={feesUrl} className={textLink}>수임 안내 <ArrowRightIcon className="size-4" /></Link>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+      {mine.length ? (
+        <section className={cn(container, 'pt-10 sm:pt-14')}>
+          <h2 className="border-b border-foreground pb-4 font-serif text-[1.625rem] font-medium">담당 업무</h2>
           <ul className="divide-y divide-border border-b border-border">
-            {mine.map((practice) => (
-              <li key={practice.id}>
-                <Link href={`/practice/${practice.id}`} className={cn('block py-4', focusRing)}>
-                  <span className="ink-line font-serif text-title-lg font-medium">{practice.title}</span>
-                  <span className="mt-1.5 block text-label text-soft-foreground">{practice.summary}</span>
+            {mine.map((item) => (
+              <li key={item.id} className="grid gap-x-6 py-3 sm:grid-cols-[1fr_auto] sm:items-center">
+                <Link href={inquiryPath('/practice/' + item.id, undefined, person.id)} className={cn('grid gap-x-6 gap-y-2 py-2 lg:grid-cols-[14rem_1fr] lg:items-center', focusRing)}>
+                  <span className="ink-line w-fit text-title-md">{item.title}</span>
+                  <span className="text-body leading-relaxed text-soft-foreground">{item.summary}</span>
                 </Link>
+                <Link href={inquiryPath('/consult', item.id, person.id)} aria-label={item.title + ' 상담 신청'} className={cn(textLink, 'text-label')}>상담 신청 <ArrowRightIcon className="size-4" /></Link>
               </li>
             ))}
           </ul>
-
-          {person.career.length ? (
-            <>
-              <h2 className="mt-12 text-title-md">약력</h2>
-              <ul className="mt-3 space-y-1.5 text-body text-soft-foreground">
-                {person.career.map((item, index) => <li key={index}>{item}</li>)}
-              </ul>
-            </>
-          ) : null}
-          {person.days.length || person.email ? (
-            <dl className="mt-10 border-t border-border text-body">
-              {person.days.length ? (
-                <div className="flex gap-6 border-b border-border py-4">
-                  <dt className="w-24 shrink-0 text-soft-foreground">상담 요일</dt>
-                  <dd>{person.days.join(' · ')}</dd>
-                </div>
-              ) : null}
-              {person.email ? (
-                <div className="flex gap-6 border-b border-border py-4">
-                  <dt className="w-24 shrink-0 text-soft-foreground">이메일</dt>
-                  <dd><a href={`mailto:${person.email}`} className="break-all underline-offset-4 hover:underline">{person.email}</a></dd>
-                </div>
-              ) : null}
-            </dl>
-          ) : null}
-          <Button asChild className={cn(bigButton, 'mt-10')}>
-            <Link href={`/consult${mine[0] ? `?practice=${mine[0].id}` : ''}`}>상담 신청</Link>
-          </Button>
-        </div>
-      </div>
-      <RelatedColumns key={person.id} title={`${person.name} ${person.role}의 칼럼`} authorId={person.id} limit={5} />
+        </section>
+      ) : null}
+      <RelatedColumns key={person.id} title={person.name + ' ' + person.role + '의 칼럼'} authorId={person.id} limit={5} />
     </article>
   )
 }

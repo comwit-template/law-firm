@@ -13,8 +13,8 @@ const _find: AdminConsultAPI['find'] = (id) =>
     await requireAdmin()
     const row = await consultRepository.findById(recordId.parse(id))
     if (!row) return null
-    const { name, practiceId, story, method, contact, times, status, createdAt } = row
-    return { id: row.id, name, practiceId, story, method, contact, status, times: times.split(','), createdLabel: kstDateTime(createdAt) }
+    const { name, practiceId, lawyerName, story, method, contact, times, status, createdAt } = row
+    return { id: row.id, name, practiceId, lawyerName, story, method, contact, status, times: times.split(','), createdLabel: kstDateTime(createdAt) }
   })
 
 export const find = createAction(_find)

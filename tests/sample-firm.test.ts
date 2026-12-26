@@ -156,3 +156,15 @@ it("사진 주소와 법학전문대학원은 지나친다", () => {
   expect(adWords({ a: ["형사 전문 변호사", { b: "최고의 결과를 보장" }], url: "/최고.webp" })).toEqual(["전문", "최고", "보장"]);
   expect(adWords("법학전문대학원 졸업, 등록 전문분야")).toEqual([]);
 });
+
+it("변호사의 두 번째 분야도 신청에 유지하고 담당하지 않는 분야에서는 지정을 해제한다", async () => {
+  const { inquiryContext } = await import("@/lib/firm");
+  const lawyer = people.find((item) => item.practiceIds.length > 1);
+  if (!lawyer) return;
+  const practice = lawyer.practiceIds[1];
+  const person = inquiryContext(sampleData, "/people/" + lawyer.id, new URLSearchParams({ practice }));
+  expect(person.consultUrl).toBe("/consult?practice=" + practice + "&lawyer=" + lawyer.id);
+  expect(person.feesUrl).toBe("/fees?practice=" + practice + "&lawyer=" + lawyer.id);
+  const changed = inquiryContext(sampleData, "/consult", new URLSearchParams({ practice: "missing", lawyer: lawyer.id }));
+  expect(changed.consultUrl).toBe("/consult");
+});

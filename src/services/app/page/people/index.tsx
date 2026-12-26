@@ -35,7 +35,7 @@ export default function People() {
           <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-14">
             {found.map((person) => (
               <li key={person.id}>
-                <PersonTile person={person} practices={practicesOf(practices, person)} word={word} sizes="(min-width: 1024px) 22vw, 45vw" />
+                <PersonTile practiceId={practiceId} person={person} practices={practicesOf(practices, person)} word={word} sizes="(min-width: 1024px) 22vw, 45vw" />
               </li>
             ))}
           </ul>

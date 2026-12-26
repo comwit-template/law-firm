@@ -25,7 +25,7 @@ export function peopleFor(people: Person[], practiceId: string): Person[] {
 export const practicesOf = (practices: Practice[], person: Person): Practice[] =>
   person.practiceIds.flatMap((id) => practices.find((practice) => practice.id === id) ?? []);
 
-/** 첫 화면에 늘어놓을 상황. 맡을 사람이 없는 분야는 뺀다. */
+/** 첫 화면에 표시할 분야와 담당자. 맡을 사람이 없는 분야는 뺀다. */
 export function homeSituations({ practices, people }: Directory) {
   return practices.flatMap((practice) => {
     const [person] = peopleFor(people, practice.id);

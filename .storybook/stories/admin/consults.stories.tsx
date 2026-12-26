@@ -19,6 +19,7 @@ export const Opened: Story = {
     await userEvent.click(await within(canvasElement).findByRole('button', { name: /김하늘/ }))
     const sheet = within(await screen.findByRole('dialog'))
     await expect(await sheet.findByText(/1월 중순에/)).toBeVisible()
+    await expect(await sheet.findByText('서이든')).toBeVisible()
     await userEvent.click(sheet.getByRole('button', { name: '연락함' }))
   },
 }

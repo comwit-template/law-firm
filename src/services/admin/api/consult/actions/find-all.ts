@@ -18,10 +18,11 @@ const _findAll: AdminConsultAPI['findAll'] = (status, pageable) =>
       consultRepository.findAll({ status: consultStatus.nullable().parse(status) }, pageRequest.parse(pageable)),
       consultRepository.countByStatus(),
     ])
-    const page = mapPage(rows, ({ id, name, practiceId, story, status: state, createdAt }) => ({
+    const page = mapPage(rows, ({ id, name, practiceId, lawyerName, story, status: state, createdAt }) => ({
       id,
       name,
       practiceId,
+      lawyerName,
       preview: story.length > PREVIEW ? `${story.slice(0, PREVIEW)}…` : story,
       status: state,
       createdLabel: kstDateTime(createdAt),

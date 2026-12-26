@@ -6,7 +6,7 @@
    아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 자세한 원칙은 디자인 시스템 → 가이드.
    전역 요소 규칙(button, h1 등)은 @layer base 안에 둔다. */
 :root {
-  --canvas: #f8f8f6;
+  --canvas: #fbfaf7;
   --canvas-raised: #ffffff;
   --canvas-overlay: #ffffff;
   --surface-subtle: #eeefec;
@@ -21,10 +21,10 @@
   --line: #dcdedc;
   --line-strong: #a7adb9;
 
-  --brand: #24346e;
-  --brand-strong: #172350;
-  --brand-ink: #1c2a5c;
-  --brand-surface: #e8ebf5;
+  --brand: #172f46;
+  --brand-strong: #0a1e31;
+  --brand-ink: #102d45;
+  --brand-surface: #e8edf0;
 
   /* 창으로 드는 낮은 햇살 */
   --sun: #f5dfb4;
@@ -40,6 +40,7 @@
 
 @theme inline {
   --font-serif: "Hahmlet Variable", var(--font-sans);
+  --color-brass: #806235;
   --color-sun: var(--sun);
 }
 
@@ -57,21 +58,18 @@
     }
   }
 
-  /* 펜으로 그은 밑줄. aria-current 나 aria-pressed 가 켜지면 왼쪽부터 그어진다. */
   .ink-line {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M1 5.800C38 3.200 74 2.600 118 3.700S206 6.600 299 2.900' fill='none' stroke='%2324346e' stroke-width='2.200' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-      0 100% / 0 0.42em no-repeat;
-    margin-bottom: -0.24em;
-    padding-bottom: 0.24em;
-    transition: background-size 420ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 0.16em;
+    transition: background-size 200ms ease-out;
   }
   :is([aria-pressed="true"], [aria-current="page"], .is-inked) > .ink-line,
   .ink-line.is-inked {
-    background-size: 100% 0.42em;
+    background-size: 100% 1px;
   }
   @media (hover: hover) {
     :is(a, button):hover > .ink-line {
-      background-size: 100% 0.42em;
+      background-size: 100% 1px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

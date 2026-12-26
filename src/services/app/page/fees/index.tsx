@@ -1,23 +1,27 @@
 'use client'
 
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { Button } from '@/lib/components/ui/button'
 import { cn } from '@/lib/utils'
-import { PageTitle, bigButton, container, sectionTitle } from '@/services/app/_components'
+import { useInquiry, PageTitle, bigButton, container, sectionTitle } from '@/services/app/_components'
 import { useFirm } from '@/services/app/state/firm'
 
 const rowTitle = 'font-serif text-[1.375rem] leading-snug font-medium tracking-[-0.025em]'
 
 /** 비용이 무엇이고 어떻게 정하는지. 금액을 적지 않은 칸은 계약서에 적는다고 알린다. */
 export default function Fees() {
-  const practiceId = useSearchParams().get('practice')
+  const { consultUrl, lawyer, practice } = useInquiry()
   const firm = useFirm((state) => ({ info: state.info.suspend() }))
   if (!firm.info.data) return null
   const { fees, contact } = firm.info.data
   return (
     <>
       <PageTitle title="수임 안내">
+        {practice ? (
+          <Link href={consultUrl} className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4">
+            {practice.title}{lawyer ? ' · ' + lawyer.name + ' 변호사' : ''} 상담 신청
+          </Link>
+        ) : null}
         {fees.lead ? <p className="mt-5 max-w-[42rem] text-body leading-[1.8] text-pretty text-soft-foreground">{fees.lead}</p> : null}
       </PageTitle>
 
@@ -65,7 +69,7 @@ export default function Fees() {
       ) : null}
 
       <section className={cn(container, 'flex flex-wrap items-center gap-x-8 gap-y-5 pt-12 pb-20 sm:pt-16 sm:pb-32')}>
-        <Button asChild className={bigButton}><Link href={practiceId ? `/consult?practice=${encodeURIComponent(practiceId)}` : '/consult'}>상담 신청</Link></Button>
+        <Button asChild className={bigButton}><Link href={consultUrl}>상담 신청</Link></Button>
         <p className="text-body text-soft-foreground">
           비용 문의 <a href={`tel:${contact.phone}`} className="font-semibold whitespace-nowrap text-foreground underline-offset-4 hover:underline">{contact.phone}</a>
         </p>

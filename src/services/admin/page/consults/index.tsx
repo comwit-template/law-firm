@@ -48,7 +48,7 @@ export default function AdminConsults() {
               >
                 <span className="flex"><StatusChip status={item.status} /></span>
                 <span className="text-title-sm">{item.name}</span>
-                <span className="text-body-sm text-soft-foreground max-lg:col-start-2 max-lg:row-start-2">{practiceName(item.practiceId)}</span>
+                <span className="text-body-sm text-soft-foreground max-lg:col-start-2 max-lg:row-start-2">{practiceName(item.practiceId)}{item.lawyerName ? <span className="block font-medium text-primary">{item.lawyerName} 희망</span> : null}</span>
                 <span className="truncate text-body-sm text-muted-foreground max-lg:col-span-2 max-lg:col-start-2 max-lg:row-start-3">{item.preview}</span>
                 <span className="text-right text-label text-muted-foreground tabular-nums max-lg:col-start-3 max-lg:row-start-1">{item.createdLabel}</span>
               </Button>
