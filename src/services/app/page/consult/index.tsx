@@ -79,7 +79,7 @@ export default function Consult() {
             견본 신청서입니다. 사무소에 전송하지 않으며 이 브라우저에만 저장합니다. 실제 개인정보는 입력하지 마세요.
           </p>
         ) : (
-          <p className="mt-4 text-body leading-relaxed text-soft-foreground">신청 내용을 검토한 뒤 연락드립니다. 상담 일정은 연락을 통해 정합니다.</p>
+          <p className="mt-4 text-body leading-relaxed text-soft-foreground">변호사가 신청 내용을 검토한 뒤 연락해 상담 일정을 조율합니다.</p>
         )}
       </PageTitle>
       <div className={cn(container, 'grid gap-12 pb-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-24')}>
@@ -116,7 +116,7 @@ export default function Consult() {
                 value={draft.contact}
                 onChange={(event) => set({ contact: event.target.value })}
                 autoComplete={draft.method === '이메일' ? 'email' : 'tel'}
-                placeholder={draft.method === '이메일' ? 'name@example.com' : '연락 가능한 전화번호'}
+                placeholder={draft.method === '이메일' ? 'name@example.com' : undefined}
                 className="h-[3.375rem] max-w-sm bg-card px-4 text-body"
               />
             </TextField>
@@ -134,15 +134,16 @@ export default function Consult() {
               <Checkbox checked={draft.privacyConsent} onCheckedChange={(privacyConsent) => set({ privacyConsent })} aria-invalid={errors.privacyConsent ? true : undefined} className="size-6" />
               개인정보 수집·이용 동의 (필수)
             </Label>
-            <p className="mt-2 pl-9 text-label leading-relaxed text-soft-foreground">
-              {sampleSite ? '견본에서는 동의 절차만 확인합니다. 실제 상담 신청이나 예약은 접수하지 않습니다.' : '이름, 연락처, 상담 내용과 연락 희망 조건을 상담 연락에만 사용하고 1년 후 삭제합니다. 동의를 거부하시면 온라인 신청이 제한되며 전화로 문의하실 수 있습니다.'}
-            </p>
+            {!sampleSite ? (
+              <p className="mt-2 pl-9 text-label leading-relaxed text-soft-foreground">
+                이름, 연락처, 상담 내용과 연락 희망 조건을 상담 연락에만 사용하고 1년 후 삭제합니다. 동의를 거부하시면 온라인 신청이 제한되며 전화로 문의하실 수 있습니다.
+              </p>
+            ) : null}
             {errors.privacyConsent ? <p role="alert" className="mt-1.5 pl-9 text-label font-medium text-destructive-strong">{errors.privacyConsent}</p> : null}
           </div>
 
           <div>
             <p className="mb-5 text-body leading-relaxed text-soft-foreground">상담을 신청해도 예약이 확정되거나 사건 위임계약 또는 비밀유지계약이 체결되지는 않습니다.</p>
-            {sampleSite ? <p className="mb-5 bg-primary-surface px-5 py-4 text-body text-primary-ink">견본 신청서는 사무소에 전송하지 않습니다.</p> : null}
             {consult.error ? <p role="alert" className="mb-4 text-body font-medium text-destructive-strong">{consult.error}</p> : null}
             <Button type="submit" disabled={consult.sending} className={cn(bigButton, 'w-full sm:w-auto sm:min-w-56')}>
               {consult.sending ? '처리 중…' : sampleSite ? '견본 신청 결과 보기' : '상담 신청서 제출'}
@@ -163,7 +164,6 @@ export default function Consult() {
             ) : firm.info.data ? (
               <figure>
                 <Photo image={firm.info.data.welcome.image} alt="" sizes="480px" className="aspect-[4/5] w-full object-[62%_50%]" />
-                <figcaption className="mt-5 text-body leading-relaxed text-soft-foreground">상담 분야를 정하기 어렵다면 ‘잘 모르겠어요’를 선택해 주세요.</figcaption>
               </figure>
             ) : null}
           </div>
